@@ -1,0 +1,59 @@
+BWIN | MEMBER 2 | INITIAL EDA & DATA QUALITY REPORT
+===================================================================
+Dataset: Hotel Booking Demand (local filesystem path redacted)
+Rows: 119,390 | Columns: 32
+Column list: hotel, is_canceled, lead_time, arrival_date_year, arrival_date_month, arrival_date_week_number, arrival_date_day_of_month, stays_in_weekend_nights, stays_in_week_nights, adults, children, babies, meal, country, market_segment, distribution_channel, is_repeated_guest, previous_cancellations, previous_bookings_not_canceled, reserved_room_type, assigned_room_type, booking_changes, deposit_type, agent, company, days_in_waiting_list, customer_type, adr, required_car_parking_spaces, total_of_special_requests, reservation_status, reservation_status_date
+
+[1] MISSING VALUES (khong tu dong fill/drop)
+  company                       :  112,593 (94.31%)
+  agent                         :   16,340 (13.69%)
+  country                       :      488 ( 0.41%)
+  children                      :        4 ( 0.00%)
+  NOTE: Kiểm tra định nghĩa NULL theo paper gốc, đặc biệt agent/company.
+
+[2] TARGET: is_canceled
+  class 0: 75,166 rows (62.96%)
+  class 1: 44,224 rows (37.04%)
+
+[3] HOTEL TYPE & CANCELLATION RATES
+  City Hotel: 79,330 rows | cancellation: 41.73%
+  Resort Hotel: 40,060 rows | cancellation: 27.76%
+
+[4] DUPLICATE DIAGNOSTICS (TUYET DOI KHONG XOA TU DONG)
+  Exact duplicate rows beyond first occurrence: 31,994
+  Rows belonging to any duplicate group: 40,165
+  Duplicate status by target (for auditing):
+    duplicate_group=False: n=79,225; cancel_rate=26.22%
+    duplicate_group=True: n=40,165; cancel_rate=58.39%
+  WARNING: Khong co booking ID => khong the chung minh duplicates la loi,
+  cung khong the khang dinh chung la nhieu phong cung mot doan khach.
+  CAN QUYET DINH SAU: giu, loai, hoac phan tich sensitivity.
+
+[5] INVALID / SUSPICIOUS VALUES
+  Zero-guest rows (3 fields present): 180
+  Guest count unknown (at least 1 field missing): 4
+  Negative ADR rows: 1
+  Zero ADR rows: 1,959
+  Highest ADR: 5400.00
+  Zero-night rows: 715
+
+[6] FEATURE AVAILABILITY / LEAKAGE AUDIT
+  reservation_status           : DROP: final outcome is known after the event
+  reservation_status_date      : DROP: final outcome timestamp
+  assigned_room_type           : REVIEW: may only be known after booking
+  booking_changes              : REVIEW: captures later amendments up to check-in/cancellation
+  days_in_waiting_list         : REVIEW: evaluate availability at prediction time
+  total_of_special_requests    : REVIEW: could change over time
+  country                      : REVIEW: availability depends on booking workflow
+  Proposed engineered variables: total_nights and total_guests.
+  is_room_changed (reserved vs assigned) may leak FUTURE information;
+  do not add until the group clearly defines the prediction time.
+
+[7] NEXT: GROUP DECISIONS NEEDED BEFORE PREPROCESSING
+  - Prediction time: at booking creation or shortly before arrival?
+  - Which columns are available at that time?
+  - Missing-value plan + anomaly/exclusion rules with justification.
+  - Duplicate policy (do not automatically drop all).
+  - Train/test split fixed at 80/20 (stratify target; random_state=42)
+  - Fit imputers, encoders and scalers on TRAIN ONLY via sklearn Pipeline.
+  - Share one common split and preprocessing plan with Member 1 and 3.
