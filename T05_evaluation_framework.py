@@ -5,10 +5,11 @@ Member 3 | Task T-05: Shared Model Evaluation & Decision-Support Framework
 Compatible with preprocessed train/test splits in:
     member2_preprocessing_results/
 
-Provides standardized data loading, group-aware k-fold cross-validation,
-holdout test evaluation metrics, prediction serialization, hotel-segment
-robustness analysis, PMS decision-threshold simulation, and 300-DPI
-publication-grade figures.
+Provides standardized data loading, leak-free group-aware k-fold
+cross-validation (refitting preprocessing inside every training fold),
+holdout test evaluation metrics, aligned prediction serialization,
+hotel-segment robustness analysis, PMS decision-threshold simulation, and
+300-DPI publication-grade figures.
 """
 
 from pathlib import Path
@@ -21,6 +22,8 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 from sklearn.base import clone
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
 from sklearn.metrics import (
     accuracy_score,
     average_precision_score,
@@ -33,11 +36,82 @@ from sklearn.metrics import (
     roc_auc_score,
     roc_curve,
 )
-from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
+from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 DEFAULT_GITHUB_RAW_BASE = (
     "https://raw.githubusercontent.com/Khanh-luu-meomeo/bwin-hotel-booking-ml/main/member2_preprocessing_results"
 )
+
+# Canonical feature allowlist matching Member 2 preprocessing specification
+NUMERIC_FEATURES = [
+    "lead_time",
+    "arrival_date_year",
+    "arrival_date_week_number",
+    "arrival_date_day_of_month",
+    "stays_in_weekend_nights",
+    "stays_in_week_nights",
+    "adults",
+    "children",
+    "babies",
+    "is_repeated_guest",
+    "previous_cancellations",
+    "previous_bookings_not_canceled",
+    "total_nights",
+    "total_guests",
+]
+
+CATEGORICAL_FEATURES = [
+    "hotel",
+    "arrival_date_month",
+    "meal",
+    "market_segment",
+    "distribution_channel",
+    "reserved_room_type",
+    "deposit_type",
+    "agent",
+    "customer_type",
+]
+
+
+def _make_one_hot_encoder():
+    try:
+        return OneHotEncoder(handle_unknown="ignore", sparse_output=True)
+    except TypeError:
+        return OneHotEncoder(handle_unknown="ignore", sparse=True)
+
+
+def build_fold_preprocessor(
+    numeric_cols: Sequence[str] = NUMERIC_FEATURES,
+    categorical_cols: Sequence[str] = CATEGORICAL_FEATURES,
+) -> ColumnTransformer:
+    """
+    Construct a fresh, unfitted sklearn ColumnTransformer matching Member 2's
+    preprocessing pipeline (median imputation + standard scaling for numeric
+    columns; '__MISSING__' constant imputation + one-hot encoding for
+    categorical columns). Designed to be refit inside each CV training fold.
+    """
+    numerical = Pipeline(
+        steps=[
+            ("imputer", SimpleImputer(strategy="median")),
+            ("scaler", StandardScaler()),
+        ]
+    )
+    categorical = Pipeline(
+        steps=[
+            ("imputer", SimpleImputer(strategy="constant", fill_value="__MISSING__")),
+            ("onehot", _make_one_hot_encoder()),
+        ]
+    )
+    return ColumnTransformer(
+        transformers=[
+            ("num", numerical, list(numeric_cols)),
+            ("cat", categorical, list(categorical_cols)),
+        ],
+        remainder="drop",
+        sparse_threshold=1.0,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -46,6 +120,7 @@ DEFAULT_GITHUB_RAW_BASE = (
 def load_bwin_data(
     data_dir: Union[str, Path] = "member2_preprocessing_results",
     github_raw_base: Optional[str] = DEFAULT_GITHUB_RAW_BASE,
+    require_raw: bool = True,
 ) -> Dict[str, object]:
     """
     Load standardized train/test feature matrices, target labels, raw inputs,
@@ -65,12 +140,12 @@ def load_bwin_data(
         y_test = pd.read_csv(local_path / "y_test.csv")["is_canceled"].to_numpy(dtype=int)
         feature_names = pd.read_csv(local_path / "feature_names.csv")["feature_name"].tolist()
         X_train_raw = (
-            pd.read_csv(local_path / "X_train_raw.csv")
+            pd.read_csv(local_path / "X_train_raw.csv", low_memory=False)
             if (local_path / "X_train_raw.csv").exists()
             else None
         )
         X_test_raw = (
-            pd.read_csv(local_path / "X_test_raw.csv")
+            pd.read_csv(local_path / "X_test_raw.csv", low_memory=False)
             if (local_path / "X_test_raw.csv").exists()
             else None
         )
@@ -88,8 +163,8 @@ def load_bwin_data(
         y_test = pd.read_csv(_fetch_bytes("y_test.csv"))["is_canceled"].to_numpy(dtype=int)
         feature_names = pd.read_csv(_fetch_bytes("feature_names.csv"))["feature_name"].tolist()
         try:
-            X_train_raw = pd.read_csv(_fetch_bytes("X_train_raw.csv"))
-            X_test_raw = pd.read_csv(_fetch_bytes("X_test_raw.csv"))
+            X_train_raw = pd.read_csv(_fetch_bytes("X_train_raw.csv"), low_memory=False)
+            X_test_raw = pd.read_csv(_fetch_bytes("X_test_raw.csv"), low_memory=False)
         except Exception:
             X_train_raw, X_test_raw = None, None
     else:
@@ -97,6 +172,21 @@ def load_bwin_data(
             f"Preprocessed dataset not found in '{data_dir}'. "
             "Provide a valid local `data_dir` or `github_raw_base` URL."
         )
+
+    if require_raw and (X_train_raw is None or X_test_raw is None):
+        raise FileNotFoundError(
+            "Raw feature tables (`X_train_raw.csv` and `X_test_raw.csv`) are required "
+            "for leak-free group-aware cross-validation and segment evaluation."
+        )
+
+    if X_train_raw is not None:
+        for col in CATEGORICAL_FEATURES:
+            if col in X_train_raw.columns:
+                X_train_raw[col] = X_train_raw[col].astype("object")
+    if X_test_raw is not None:
+        for col in CATEGORICAL_FEATURES:
+            if col in X_test_raw.columns:
+                X_test_raw[col] = X_test_raw[col].astype("object")
 
     return {
         "X_train": X_train,
@@ -110,45 +200,76 @@ def load_bwin_data(
 
 
 # ---------------------------------------------------------------------------
-# 2. GROUP-AWARE K-FOLD CROSS-VALIDATION (TRAINING PARTITION ONLY)
+# 2. LEAK-FREE GROUP-AWARE K-FOLD CROSS-VALIDATION (TRAINING PARTITION ONLY)
 # ---------------------------------------------------------------------------
 def evaluate_cv_on_train(
     estimator,
-    X_train,
+    X_train_raw: pd.DataFrame,
     y_train: np.ndarray,
-    X_train_raw: Optional[pd.DataFrame] = None,
     n_splits: int = 5,
     random_state: int = 42,
     model_name: str = "Model",
+    preprocessor_template: Optional[ColumnTransformer] = None,
 ) -> pd.DataFrame:
     """
-    Execute k-fold cross-validation strictly on the training partition.
-    Uses StratifiedGroupKFold grouped by identical input-feature profiles
-    when `X_train_raw` is supplied to prevent duplicate-profile overlap.
-    """
-    y_arr = np.asarray(y_train, dtype=int)
+    Execute leak-free k-fold cross-validation strictly on the training partition.
 
-    if X_train_raw is not None:
-        groups = pd.util.hash_pandas_object(X_train_raw, index=False).to_numpy()
-        splitter = StratifiedGroupKFold(
-            n_splits=n_splits, shuffle=True, random_state=random_state
+    Key safeguards:
+    1. Requires `X_train_raw` (no silent fallback to ungrouped StratifiedKFold)
+       so identical input-feature profiles never split across train/validation folds.
+    2. Refits an unfitted preprocessor (imputers, scaler, one-hot encoder) from
+       scratch inside each training fold before fitting `estimator`, preventing
+       validation-fold statistics from leaking into preprocessing parameters.
+    """
+    if X_train_raw is None or not isinstance(X_train_raw, pd.DataFrame):
+        raise ValueError(
+            "`X_train_raw` (unencoded training DataFrame) is required for group-aware "
+            "cross-validation and in-fold preprocessing refitting. Do not pass pre-encoded "
+            "matrices or fall back to ungrouped StratifiedKFold."
         )
-        splits = splitter.split(X_train, y_arr, groups=groups)
-        cv_strategy = f"{n_splits}-Fold StratifiedGroupKFold"
-    else:
-        splitter = StratifiedKFold(
-            n_splits=n_splits, shuffle=True, random_state=random_state
+
+    y_arr = np.asarray(y_train, dtype=int)
+    if len(X_train_raw) != len(y_arr):
+        raise ValueError(
+            f"Row mismatch between X_train_raw ({len(X_train_raw)}) and y_train ({len(y_arr)})."
         )
-        splits = splitter.split(X_train, y_arr)
-        cv_strategy = f"{n_splits}-Fold StratifiedKFold"
+
+    X_raw_df = X_train_raw.reset_index(drop=True).copy()
+    for col in CATEGORICAL_FEATURES:
+        if col in X_raw_df.columns:
+            X_raw_df[col] = X_raw_df[col].astype("object")
+
+    groups = pd.util.hash_pandas_object(X_raw_df, index=False).to_numpy()
+    splitter = StratifiedGroupKFold(
+        n_splits=n_splits, shuffle=True, random_state=random_state
+    )
+    cv_strategy = f"{n_splits}-Fold StratifiedGroupKFold (In-Fold Refit)"
+
+    base_preprocessor = (
+        preprocessor_template
+        if preprocessor_template is not None
+        else build_fold_preprocessor(
+            numeric_cols=[c for c in NUMERIC_FEATURES if c in X_raw_df.columns],
+            categorical_cols=[c for c in CATEGORICAL_FEATURES if c in X_raw_df.columns],
+        )
+    )
 
     fold_records = []
-    for fold_idx, (tr_idx, val_idx) in enumerate(splits, start=1):
+    for fold_idx, (tr_idx, val_idx) in enumerate(
+        splitter.split(X_raw_df, y_arr, groups=groups), start=1
+    ):
+        if len(np.intersect1d(groups[tr_idx], groups[val_idx])) > 0:
+            raise RuntimeError(f"Group overlap detected in CV fold {fold_idx}.")
+
+        fold_prep = clone(base_preprocessor)
+        X_tr_fold = fold_prep.fit_transform(X_raw_df.iloc[tr_idx])
+        X_val_fold = fold_prep.transform(X_raw_df.iloc[val_idx])
+
         clf = clone(estimator)
-        clf.fit(X_train[tr_idx], y_arr[tr_idx])
+        clf.fit(X_tr_fold, y_arr[tr_idx])
 
         y_val = y_arr[val_idx]
-        y_val_prob = clf.predict_proba(X_train[val_idx])[:, 1]
+        y_val_prob = clf.predict_proba(X_val_fold)[:, 1]
         y_val_pred = (y_val_prob >= 0.50).astype(int)
 
         fold_records.append(
@@ -183,7 +304,7 @@ def evaluate_cv_on_train(
 
 
 # ---------------------------------------------------------------------------
-# 3. HOLDOUT TEST METRICS & PREDICTION SERIALIZATION
+# 3. HOLDOUT TEST METRICS & ALIGNED PREDICTION SERIALIZATION
 # ---------------------------------------------------------------------------
 def evaluate_test_predictions(
     model_name: str,
@@ -208,6 +329,11 @@ def evaluate_test_predictions(
         y_prob_arr = None
     else:
         raise ValueError("Provide at least `y_prob` or `y_pred`.")
+
+    if len(y_true_arr) != len(y_pred_arr):
+        raise ValueError(
+            f"Length mismatch for '{model_name}': y_true ({len(y_true_arr)}) vs y_pred ({len(y_pred_arr)})."
+        )
 
     tn, fp, fn, tp = confusion_matrix(y_true_arr, y_pred_arr, labels=[0, 1]).ravel()
     specificity = tn / (tn + fp) if (tn + fp) > 0 else 0.0
@@ -236,21 +362,40 @@ def save_predictions(
     y_pred: np.ndarray,
     y_prob: np.ndarray,
     out_dir: Union[str, Path] = "outputs/predictions",
+    test_row_ids: Optional[np.ndarray] = None,
 ) -> Path:
     """
     Serialize holdout test predictions to CSV using a unified schema:
         ['test_row_id', 'y_true', 'y_pred', 'y_prob']
     """
+    y_true_arr = np.asarray(y_true, dtype=int)
+    y_pred_arr = np.asarray(y_pred, dtype=int)
+    y_prob_arr = np.asarray(y_prob, dtype=float)
+
+    if not (len(y_true_arr) == len(y_pred_arr) == len(y_prob_arr)):
+        raise ValueError(
+            f"Prediction arrays must share identical length, got "
+            f"y_true={len(y_true_arr)}, y_pred={len(y_pred_arr)}, y_prob={len(y_prob_arr)}."
+        )
+
+    row_ids = (
+        np.arange(len(y_true_arr), dtype=int)
+        if test_row_ids is None
+        else np.asarray(test_row_ids, dtype=int)
+    )
+    if len(row_ids) != len(y_true_arr):
+        raise ValueError("`test_row_ids` length must match `y_true` length.")
+
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
     file_path = out_path / f"{model_slug}_predictions.csv"
 
     df_pred = pd.DataFrame(
         {
-            "test_row_id": np.arange(len(y_true)),
-            "y_true": np.asarray(y_true, dtype=int),
-            "y_pred": np.asarray(y_pred, dtype=int),
-            "y_prob": np.round(np.asarray(y_prob, dtype=float), 6),
+            "test_row_id": row_ids,
+            "y_true": y_true_arr,
+            "y_pred": y_pred_arr,
+            "y_prob": np.round(y_prob_arr, 6),
         }
     )
     df_pred.to_csv(file_path, index=False)
@@ -258,20 +403,81 @@ def save_predictions(
     return file_path
 
 
-def load_predictions(file_path: Union[str, Path]) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+def load_predictions(
+    file_path: Union[str, Path],
+    expected_y_true: Optional[np.ndarray] = None,
+    expected_row_ids: Optional[np.ndarray] = None,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
-    Load standardized predictions saved via `save_predictions`.
+    Load standardized predictions saved via `save_predictions` and verify strict
+    row-by-row alignment (`test_row_id` and `y_true`) against the holdout test set.
     Returns (y_true, y_pred, y_prob).
     """
     df = pd.read_csv(file_path)
-    required = {"y_true", "y_pred", "y_prob"}
+    required = {"test_row_id", "y_true", "y_pred", "y_prob"}
     if not required.issubset(df.columns):
         raise ValueError(f"Prediction file '{file_path}' is missing required columns: {required}")
-    return (
-        df["y_true"].to_numpy(dtype=int),
-        df["y_pred"].to_numpy(dtype=int),
-        df["y_prob"].to_numpy(dtype=float),
+
+    row_ids = df["test_row_id"].to_numpy(dtype=int)
+    y_true = df["y_true"].to_numpy(dtype=int)
+    y_pred = df["y_pred"].to_numpy(dtype=int)
+    y_prob = df["y_prob"].to_numpy(dtype=float)
+
+    if len(np.unique(row_ids)) != len(row_ids):
+        raise ValueError(f"Duplicate `test_row_id` entries found in '{file_path}'.")
+
+    if expected_row_ids is not None:
+        exp_ids = np.asarray(expected_row_ids, dtype=int)
+        if not np.array_equal(row_ids, exp_ids):
+            raise ValueError(
+                f"Row ID alignment mismatch in '{file_path}': `test_row_id` does not match expected holdout order."
+            )
+    elif expected_y_true is not None:
+        default_ids = np.arange(len(expected_y_true), dtype=int)
+        if not np.array_equal(row_ids, default_ids):
+            raise ValueError(
+                f"Row ID alignment mismatch in '{file_path}': expected sequential 0..{len(expected_y_true)-1}."
+            )
+
+    if expected_y_true is not None:
+        exp_y = np.asarray(expected_y_true, dtype=int)
+        if len(y_true) != len(exp_y) or not np.array_equal(y_true, exp_y):
+            raise ValueError(
+                f"Target label alignment mismatch in '{file_path}': `y_true` does not match holdout `y_test`."
+            )
+
+    return y_true, y_pred, y_prob
+
+
+def verify_predictions_alignment(
+    prediction_files: Dict[str, Union[str, Path]],
+    y_test: np.ndarray,
+    expected_row_ids: Optional[np.ndarray] = None,
+) -> Dict[str, Tuple[np.ndarray, np.ndarray]]:
+    """
+    Validate that all model prediction CSVs (e.g., LR, RF, XGBoost) share
+    identical `test_row_id` ordering and `y_true` labels matching `y_test`.
+    Returns {model_name: (y_pred, y_prob)} ready for fair model comparison.
+    """
+    y_test_arr = np.asarray(y_test, dtype=int)
+    exp_ids = (
+        np.arange(len(y_test_arr), dtype=int)
+        if expected_row_ids is None
+        else np.asarray(expected_row_ids, dtype=int)
     )
+
+    aligned_predictions: Dict[str, Tuple[np.ndarray, np.ndarray]] = {}
+    for model_name, fpath in prediction_files.items():
+        _, y_pred, y_prob = load_predictions(
+            fpath, expected_y_true=y_test_arr, expected_row_ids=exp_ids
+        )
+        aligned_predictions[model_name] = (y_pred, y_prob)
+
+    print(
+        f"[Verified Alignment] {len(aligned_predictions)} models aligned on "
+        f"{len(y_test_arr):,} identical holdout bookings."
+    )
+    return aligned_predictions
 
 
 def build_comparison_table(
