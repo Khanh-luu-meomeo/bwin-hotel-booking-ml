@@ -1,0 +1,19 @@
+,OR_with_deposit,CI_2.5%_with_deposit,CI_97.5%_with_deposit,p_value_with_deposit,OR_without_deposit,CI_2.5%_without_deposit,CI_97.5%_without_deposit,p_value_without_deposit
+"C(customer_type, Treatment('Transient'))[T.Contract]",0.377,0.2697,0.5269,0.0,0.2115,0.1056,0.4238,0.0
+"C(customer_type, Treatment('Transient'))[T.Group]",0.4564,0.1988,1.0481,0.0644,0.26,0.1197,0.5645,0.0007
+"C(customer_type, Treatment('Transient'))[T.Transient-Party]",0.5711,0.2875,1.1344,0.1097,0.1392,0.0873,0.2218,0.0
+"C(deposit_type, Treatment('No Deposit'))[T.Non Refund]",363.3167,103.8775,1270.7182,0.0,,,,
+"C(deposit_type, Treatment('No Deposit'))[T.Refundable]",0.9247,0.4118,2.0761,0.8495,,,,
+C(hotel)[T.Resort Hotel],0.8084,0.5545,1.1785,0.2687,0.6358,0.3973,1.0175,0.0591
+"C(market_segment, Treatment('Direct'))[T.Aviation]",1.8979,1.4908,2.4161,0.0,1.9474,1.4265,2.6586,0.0
+"C(market_segment, Treatment('Direct'))[T.Complementary]",0.9443,0.5299,1.6827,0.8459,0.9055,0.4939,1.6601,0.7483
+"C(market_segment, Treatment('Direct'))[T.Corporate]",1.4155,0.9068,2.2097,0.1262,2.5894,1.8633,3.5984,0.0
+"C(market_segment, Treatment('Direct'))[T.Groups]",1.7815,1.078,2.9443,0.0243,10.7228,7.8046,14.732,0.0
+"C(market_segment, Treatment('Direct'))[T.Offline TA/TO]",0.9384,0.691,1.2744,0.6839,2.4637,1.5559,3.9013,0.0001
+"C(market_segment, Treatment('Direct'))[T.Online TA]",2.6752,2.0864,3.4302,0.0,2.4769,1.7458,3.5143,0.0
+Intercept,0.1492,0.1177,0.189,0.0,0.1881,0.1356,0.2608,0.0
+is_repeated_guest,0.4382,0.2431,0.7901,0.0061,0.3023,0.1708,0.5352,0.0
+lead_time_100,1.412,1.1984,1.6636,0.0,1.6171,1.4371,1.8197,0.0
+previous_bookings_not_canceled,0.5466,0.3253,0.9183,0.0225,0.4972,0.2941,0.8405,0.0091
+previous_cancellations,15.7553,3.5551,69.8247,0.0003,22.3062,5.5535,89.5946,0.0
+total_nights,1.0503,1.0294,1.0717,0.0,1.0112,0.9721,1.0518,0.5803

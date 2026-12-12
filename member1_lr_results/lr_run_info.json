@@ -1,0 +1,13 @@
+{
+  "best_params": {
+    "C": 0.1,
+    "penalty": "l2",
+    "class_weight": "None"
+  },
+  "cv": "StratifiedGroupKFold(5), groups = identical feature profiles",
+  "cv_best_roc_auc": 0.8308,
+  "t_F1": 0.358,
+  "t_cost_2to1": 0.61,
+  "sklearn": "1.9.1",
+  "statsmodels": "0.15.0"
+}

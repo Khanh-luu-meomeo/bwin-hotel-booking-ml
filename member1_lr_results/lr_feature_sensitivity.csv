@@ -1,0 +1,5 @@
+variant,test_roc_auc
+Main model (Member 2 features),0.8263327132275373
+Agents with < 50 bookings grouped,0.826194830435095
+Without deposit_type,0.8052998514014769
+"Without deposit_type, agents grouped",0.8044990528262077

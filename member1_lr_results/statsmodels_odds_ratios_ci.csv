@@ -1,0 +1,19 @@
+,OR,CI_2.5%,CI_97.5%,p_value
+Intercept,0.1492,0.1177,0.189,0.0
+"C(deposit_type, Treatment('No Deposit'))[T.Non Refund]",363.3167,103.8775,1270.7182,0.0
+"C(deposit_type, Treatment('No Deposit'))[T.Refundable]",0.9247,0.4118,2.0761,0.8495
+C(hotel)[T.Resort Hotel],0.8084,0.5545,1.1785,0.2687
+"C(market_segment, Treatment('Direct'))[T.Aviation]",1.8979,1.4908,2.4161,0.0
+"C(market_segment, Treatment('Direct'))[T.Complementary]",0.9443,0.5299,1.6827,0.8459
+"C(market_segment, Treatment('Direct'))[T.Corporate]",1.4155,0.9068,2.2097,0.1262
+"C(market_segment, Treatment('Direct'))[T.Groups]",1.7815,1.078,2.9443,0.0243
+"C(market_segment, Treatment('Direct'))[T.Offline TA/TO]",0.9384,0.691,1.2744,0.6839
+"C(market_segment, Treatment('Direct'))[T.Online TA]",2.6752,2.0864,3.4302,0.0
+"C(customer_type, Treatment('Transient'))[T.Contract]",0.377,0.2697,0.5269,0.0
+"C(customer_type, Treatment('Transient'))[T.Group]",0.4564,0.1988,1.0481,0.0644
+"C(customer_type, Treatment('Transient'))[T.Transient-Party]",0.5711,0.2875,1.1344,0.1097
+lead_time_100,1.412,1.1984,1.6636,0.0
+previous_cancellations,15.7553,3.5551,69.8247,0.0003
+previous_bookings_not_canceled,0.5466,0.3253,0.9183,0.0225
+is_repeated_guest,0.4382,0.2431,0.7901,0.0061
+total_nights,1.0503,1.0294,1.0717,0.0
