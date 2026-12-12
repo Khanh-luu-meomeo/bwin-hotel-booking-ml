@@ -36,7 +36,7 @@ Bản này tóm tắt toàn bộ phần của Đạt để cả nhóm dùng ngay
 
 - Dữ liệu: 95,605 dòng train, 23,785 dòng test, 388 cột sau mã hoá, seed 42.
 - Baseline: Dummy dự đoán lớp đa số.
-- Cross-validation: StratifiedGroupKFold 5 fold trên tập train; mỗi nhóm là các dòng có cùng hồ sơ đặc trưng (32,507 dòng train lặp lại hồ sơ của một dòng trước đó).
+- Cross-validation: StratifiedGroupKFold 5 fold trên tập train; mỗi nhóm là các dòng có cùng hồ sơ đặc trưng (32,507 dòng train lặp lại hồ sơ của một dòng trước đó). Bước điền thiếu, chuẩn hoá và mã hoá được fit lại bên trong từng fold.
 - Lưới tham số: C thuộc {0.01, 0.1, 1, 10}, L1 hoặc L2, class_weight None hoặc balanced, solver liblinear.
 - Quy tắc chọn: ROC-AUC CV cao nhất; trong các cấu hình cách tốt nhất không quá 0.001, ưu tiên class_weight=None vì cân bằng lại lớp làm lệch xác suất (van den Goorbergh et al., 2022).
 - Mô hình chọn: C = 0.1, L2, class_weight = None; ROC-AUC CV 0.831 (SD 0.006).
@@ -48,10 +48,10 @@ Bản này tóm tắt toàn bộ phần của Đạt để cả nhóm dùng ngay
 | --- | --- | --- | --- | --- | --- | --- |
 | Dummy | 0.000 | 0.000 | 0.000 | 1.000 | 0.500 | 0.373 |
 | LR, ngưỡng 0.50 | 0.848 | 0.484 | 0.616 | 0.949 | 0.826 | 0.796 |
-| LR, ngưỡng 0.358 | 0.656 | 0.719 | 0.686 | 0.777 | 0.826 | 0.796 |
+| LR, ngưỡng 0.358 | 0.656 | 0.719 | 0.686 | 0.776 | 0.826 | 0.796 |
 | LR, ngưỡng 0.61 (chi phí 2:1) | 0.957 | 0.388 | 0.552 | 0.990 | 0.826 | 0.796 |
 
-Theo từng lớp ở ngưỡng 0.358: không hủy P 0.823, R 0.777, F1 0.799; hủy P 0.656, R 0.719, F1 0.686; macro F1 0.743.
+Theo từng lớp ở ngưỡng 0.358: không hủy P 0.823, R 0.776, F1 0.799; hủy P 0.656, R 0.719, F1 0.686; macro F1 0.743.
 
 Khoảng tin cậy bootstrap 95% (2,000 lần): ROC-AUC 0.826 [0.821, 0.832]; F1 lớp hủy 0.686 [0.679, 0.694].
 
