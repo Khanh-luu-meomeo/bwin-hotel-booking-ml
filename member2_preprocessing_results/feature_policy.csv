@@ -1,0 +1,34 @@
+source_feature,decision,reason
+lead_time,INCLUDE,provisional booking-time allowlist
+arrival_date_year,INCLUDE,provisional booking-time allowlist
+arrival_date_week_number,INCLUDE,provisional booking-time allowlist
+arrival_date_day_of_month,INCLUDE,provisional booking-time allowlist
+stays_in_weekend_nights,INCLUDE,provisional booking-time allowlist
+stays_in_week_nights,INCLUDE,provisional booking-time allowlist
+adults,INCLUDE,provisional booking-time allowlist
+children,INCLUDE,provisional booking-time allowlist
+babies,INCLUDE,provisional booking-time allowlist
+is_repeated_guest,INCLUDE,provisional booking-time allowlist
+previous_cancellations,INCLUDE,provisional booking-time allowlist
+previous_bookings_not_canceled,INCLUDE,provisional booking-time allowlist
+total_nights,INCLUDE,provisional booking-time allowlist
+total_guests,INCLUDE,provisional booking-time allowlist
+hotel,INCLUDE,provisional booking-time allowlist
+arrival_date_month,INCLUDE,provisional booking-time allowlist
+meal,INCLUDE,provisional booking-time allowlist
+market_segment,INCLUDE,provisional booking-time allowlist
+distribution_channel,INCLUDE,provisional booking-time allowlist
+reserved_room_type,INCLUDE,provisional booking-time allowlist
+deposit_type,INCLUDE,provisional booking-time allowlist
+agent,INCLUDE,provisional booking-time allowlist
+customer_type,INCLUDE,provisional booking-time allowlist
+reservation_status,EXCLUDE,final outcome; direct target leakage
+reservation_status_date,EXCLUDE,final outcome timestamp; direct leakage
+assigned_room_type,EXCLUDE,may only be assigned after booking
+booking_changes,EXCLUDE,number of changes may include events after booking
+days_in_waiting_list,EXCLUDE,may reflect post-booking process
+total_of_special_requests,EXCLUDE,may include updated requests after booking
+country,EXCLUDE,availability at booking creation must be verified
+company,EXCLUDE,94% missing in initial EDA; excluded from baseline
+adr,EXCLUDE,may represent updated / final rate; verify booking-time availability
+required_car_parking_spaces,EXCLUDE,may be updated later; verify booking-time availability
