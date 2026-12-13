@@ -1,2 +1,2 @@
 Model,Threshold,Accuracy,Precision,Recall,Specificity,F1_Score,ROC_AUC,PR_AUC,Brier_Score,TN,FP,FN,TP,Precision_class0,Recall_class0,F1_class0,Precision_class1,Recall_class1,F1_class1,F1_macro
-Logistic Regression,0.358,0.7551,0.6564,0.7185,0.7768,0.6861,0.8263,0.7963,0.1515,11593,3332,2494,6366,0.823,0.7768,0.7992,0.6564,0.7185,0.6861,0.7426
+Logistic Regression,0.358,0.7551,0.6563,0.7191,0.7764,0.6862,0.8263,0.7963,0.1515,11588,3337,2489,6371,0.8232,0.7764,0.7991,0.6563,0.7191,0.6862,0.7427

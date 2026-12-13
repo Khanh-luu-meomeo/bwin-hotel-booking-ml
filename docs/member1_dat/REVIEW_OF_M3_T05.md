@@ -5,7 +5,7 @@ Reviewed by Dat on 12/12/2026. I ran the file locally against Chau's split and m
 ## What works
 
 - `verify_predictions_alignment` accepts the LR file: 23,785 rows, `test_row_id` 0..n-1, `y_true` equal to `y_test`.
-- The CV design matches mine: StratifiedGroupKFold, 5 folds, groups are identical raw feature profiles, preprocessing refit inside each fold, seed 42. LR (C=0.1, L2) through `evaluate_cv_on_train` gives ROC-AUC 0.8308 +/- 0.0070. My notebook reports 0.831 +/- 0.006. Same number, so the two pipelines agree.
+- The CV design matches mine: StratifiedGroupKFold, 5 folds, groups are identical raw feature profiles, preprocessing refit inside each fold, seed 42. LR (C=0.1, L2) through `evaluate_cv_on_train` gives ROC-AUC 0.8308 +/- 0.0070. My notebook, which also refits preprocessing inside each fold, reports 0.8308 +/- 0.0063. Same number, so the two pipelines agree.
 - Column lists in T05 match the 23 columns in `X_train_raw.csv` exactly.
 - Segment results for LR through T05: City ROC-AUC 0.831, F1 0.713; Resort ROC-AUC 0.799, F1 0.596. Same as my notebook.
 
