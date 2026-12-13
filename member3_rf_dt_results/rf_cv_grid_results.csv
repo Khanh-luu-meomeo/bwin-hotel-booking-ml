@@ -1,0 +1,5 @@
+n_estimators_cv,max_depth,min_samples_leaf,max_features,cv_roc_auc_mean,cv_roc_auc_std,cv_pr_auc_mean
+100,24.0,5,sqrt,0.8534,0.0052,0.8218
+100,,10,sqrt,0.8511,0.0046,0.8197
+100,24.0,10,sqrt,0.8494,0.0047,0.8179
+100,16.0,5,sqrt,0.8469,0.006,0.8164

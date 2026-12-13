@@ -1,0 +1,5 @@
+Segment,Model,Test_Samples,Actual_Cancel_Rate,Accuracy,Precision,Recall,F1_Score,ROC_AUC,PR_AUC
+City Hotel,Decision Tree (City Hotel),15924,0.422,0.7452,0.6737,0.7685,0.718,0.8301,0.8119
+Resort Hotel,Decision Tree (Resort Hotel),7861,0.2722,0.7876,0.6016,0.65,0.6249,0.8165,0.6628
+City Hotel,Random Forest (City Hotel),15924,0.422,0.7585,0.6858,0.7894,0.734,0.8577,0.8518
+Resort Hotel,Random Forest (Resort Hotel),7861,0.2722,0.7909,0.6072,0.6565,0.6309,0.8276,0.7047

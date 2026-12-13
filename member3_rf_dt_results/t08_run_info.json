@@ -1,0 +1,20 @@
+{
+  "dt_best_params": {
+    "max_depth": 12,
+    "min_samples_leaf": 25
+  },
+  "dt_cv_roc_auc": 0.8378,
+  "dt_t_F1": 0.3714,
+  "dt_t_cost_2to1": 0.78,
+  "rf_best_params": {
+    "n_estimators": 300,
+    "max_depth": 24,
+    "min_samples_leaf": 5,
+    "max_features": "sqrt"
+  },
+  "rf_cv_roc_auc": 0.8534,
+  "rf_t_F1": 0.3574,
+  "rf_t_cost_2to1": 0.53,
+  "random_state": 42,
+  "sklearn_version": "1.6.1"
+}
