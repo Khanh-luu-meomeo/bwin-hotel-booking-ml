@@ -73,7 +73,9 @@ Each DOI was looked up on Crossref. Corrections already made in the sheet are ma
 | 16 | Duong & Phan (2026), Information Technology & Tourism | Initials and pages were wrong. Crossref: Duong, Thi Ngan and Phan, Duc Tri; 28(2), Article 54. Fixed to "Duong, T. N., & Phan, D. T. (2026) ... 28(2), Article 54." |
 | 17 | Sugiartawan & Wardani (2025), ACSIE | DOI 10.33173/acsie.v7i1.284 is not found on Crossref, and the journal does not meet the brief's indexing rule. Replace this entry |
 
-Count after the check: 16 usable entries (row 17 removed), 14 of them from 2022 or later. Foundational papers are excluded from the 60% rule, so the ratio is met. At least 4 more entries are needed to reach 20; sections B and C list checked candidates. The sheet's counter cell shows 17 recent and 81%, which does not match the rows; check its formula.
+Update 14 December 2026: Khanh added rows 18 to 22; all five DOIs resolve on Crossref. Row 19 (Springer chapter) needs the editors and series name in APA. Row 22 (Chen & Guestrin, 2016, XGBoost) is no longer needed because the team dropped XGBoost. Details in `TEAM_AUDIT_2026-12-14.md`, section 5.
+
+Count on 13 December, before rows 18 to 22: 16 usable entries (row 17 removed), 14 of them from 2022 or later. Foundational papers are excluded from the 60% rule, so the ratio is met. At least 4 more entries were needed to reach 20. After rows 18 to 21 were added, the list has exactly 20 usable entries, 16 from 2022 or later (80%); adding 2 or 3 from sections B and C gives a margin. The sheet's counter cell shows 17 recent and 81%, which does not match the rows; check its formula.
 
 ## Not recommended
 
