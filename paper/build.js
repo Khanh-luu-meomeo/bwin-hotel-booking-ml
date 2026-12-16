@@ -99,17 +99,17 @@ const t2 = [
 // Table 3, transposed: metric rows x model columns (test set, n = 23,785)
 const t3 = [
   ["Decision threshold", "0.50", "0.358", "0.371", "0.357"],
-  ["Precision, not cancelled (0)", "0.628", "0.823", "0.833", "0.844"],
+  ["Precision, not cancelled (0)", "0.627", "0.823", "0.833", "0.844"],
   ["Recall, not cancelled (0)", "1.000", "0.776", "0.771", "0.776"],
-  ["F1, not cancelled (0)", "0.771", "0.799", "0.801", "0.809"],
+  ["F1, not cancelled (0)", "0.771", "0.799", "0.801", "0.808"],
   ["Precision, cancelled (1)", "0.000", "0.656", "0.657", "0.668"],
   ["Recall, cancelled (1)", "0.000", "0.719", "0.740", "0.757"],
   ["F1, cancelled (1)", "0.000", "0.686", "0.696", "0.710"],
   ["Macro F1", "0.386", "0.743", "0.748", "0.759"],
-  ["Accuracy", "0.628", "0.755", "0.759", "0.769"],
+  ["Accuracy", "0.627", "0.755", "0.759", "0.769"],
   ["ROC-AUC", "0.500", "0.826", "0.831", "0.853"],
   ["PR-AUC", "0.373", "0.796", "0.785", "0.821"],
-  ["Brier score", "0.234", "0.152", "0.149", "0.146"],
+  ["Brier score", "0.234", "0.151", "0.149", "0.146"],
   ["Expected calibration error", "0.003", "0.020", "0.018", "0.050"],
   ["TN / FP / FN / TP", "14,925 / 0 / 8,860 / 0", "11,588 / 3,337 / 2,489 / 6,371", "11,503 / 3,422 / 2,305 / 6,555", "11,586 / 3,339 / 2,150 / 6,710"],
 ];
@@ -194,7 +194,7 @@ const body = [
   tnote("Steps 7 and 8 are fitted on the training data only; step 10 refits them inside every cross-validation fold."),
 
   h2("3.3 Models and tuning"),
-  note("Phải nêu siêu tham số và cách chọn, và seed. LR: L2, C = 0,1, không class weight, solver liblinear; grid C ∈ {0,01; 0,1; 1; 10} × {L1, L2} × {none, balanced}; trong các cấu hình cách ROC-AUC tốt nhất không quá 0,001 thì ưu tiên không trọng số rồi đến C lớn nhất. DT: max_depth 12, min_samples_leaf 25. RF: 300 cây, max_depth 24, min_samples_leaf 5, max_features sqrt. Chọn bằng grid search theo ROC-AUC trên 5-fold StratifiedGroupKFold; seed 42; scikit-learn 1.6.1. Baseline: Dummy (lớp đa số). Không resampling; ngưỡng chọn trên dự đoán out-of-fold. Biến tổng và biến thành phần: chỉ diễn giải qua mô hình statsmodels hoặc hiệu ứng gộp s9."),
+  note("Phải nêu siêu tham số và cách chọn, và seed. LR: L2, C = 0,1, không class weight, solver liblinear; grid C ∈ {0,01; 0,1; 1; 10} × {L1, L2} × {none, balanced}; trong các cấu hình cách ROC-AUC tốt nhất không quá 0,001 thì ưu tiên không trọng số rồi đến C lớn nhất. DT: max_depth 12, min_samples_leaf 25 (grid depth {8; 12; 16; 20} × leaf {10; 25; 50}). RF: 300 cây, max_depth 24, min_samples_leaf 5, max_features sqrt; 4 cấu hình được so trong CV với 100 cây, cấu hình tốt nhất được huấn luyện lại với 300 cây (phải nói rõ điều này). Chọn theo ROC-AUC trên 5-fold StratifiedGroupKFold; seed 42. Phiên bản: LR chạy với scikit-learn 1.9.1, DT/RF/SHAP với 1.6.1; chạy lại LR bằng 1.6.1 cho kết quả giống hệt (s1). Baseline: Dummy (lớp đa số). Không resampling; ngưỡng chọn trên dự đoán out-of-fold. Biến tổng và biến thành phần: chỉ diễn giải qua mô hình statsmodels hoặc hiệu ứng gộp s9."),
   placeholder("[Nhóm tự viết.]"),
 
   h2("3.4 Evaluation design"),

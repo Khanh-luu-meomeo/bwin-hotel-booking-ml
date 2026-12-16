@@ -16,7 +16,7 @@ Outputs of `notebooks/02_(DAT)_logistic_regression.ipynb` (Member 1, Dat). Regen
 | `lr_calibration.csv` | Brier score and ECE, chosen model versus class-weighted model | Method (model selection) |
 | `statsmodels_odds_ratios_ci.csv` | Odds ratios with 95% CI, agent-clustered errors | Table 4 |
 | `table4_odds_ratios_with_without_deposit.csv` | Same model with and without deposit_type; each model has its own OR, 95% CI and p-value columns | Table 4 |
-| `lr_coefficients_odds_ratios.csv` | All regularised coefficients of the prediction model | Appendix |
+| `lr_coefficients_odds_ratios.csv` | All regularised coefficients of the prediction model. The coefficients of total_nights, total_guests and their components are not identified separately; read them only through `supplementary/results/s9_total_component_effects.csv` | Appendix |
 | `lr_T05_comparison_row.csv` | LR row in Member 3's T-05 format plus per-class metrics | Table 3 |
 | `lr_test_predictions.csv` | Original row index, y_true, probability, predictions at 0.50 and 0.358 | Hand-over |
 | `lr_final_model.joblib` | Fitted model (scikit-learn 1.9.1) | Reuse |

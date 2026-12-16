@@ -106,3 +106,36 @@ Trên bản clone sạch tại `1b033ef`: Table 3 tính lại khớp mọi ô; k
 - `run_summary.json` và script của Member 2: `prediction_timing` đổi từ "AT_BOOKING_CREATION" thành "PMS_RECORD_EXCLUDING_POST_BOOKING_FIELDS", khớp với Section 3. Table 1, Table 2 và Figure 1 chạy lại không đổi.
 
 Hạn chế mới cần ghi trong bài: kiểm tra theo thời gian (train đến 2016, test 2017) của cả ba mô hình dùng siêu tham số và ngưỡng đã chọn trên tập train ngẫu nhiên, vốn có cả booking năm 2017. Kết quả theo thời gian vì vậy có thể hơi lạc quan.
+
+## 9. Kiểm tra lần bốn trên `main` sau PR #10 (16/12, 15:30)
+
+Không có commit mới của Châu hoặc Khánh kể từ lần kiểm tra trước; lần này kiểm tra toàn bộ repo cùng file khung bài viết.
+
+**Đã kiểm, đạt**
+
+| Hạng mục | Kết quả |
+| --- | --- |
+| Table 3 tính lại từ ba file dự đoán | Khớp mọi ô (ROC-AUC, PR-AUC, F1 hai lớp, precision, recall, accuracy, Brier, ma trận nhầm lẫn) |
+| y_pred so với xác suất và ngưỡng của từng mô hình | Khớp 100% với ngưỡng chính xác (LR 0.35757, DT 0.3714, RF 0.3574) |
+| Ba notebook | 0 ô lỗi, 0 ô chưa chạy |
+| 18 hình PNG | Đều 300 DPI |
+| `make_exhibits.py`, `checks/test_duplicate_sensitivity.py`, s4, s5, s9 | Chạy lại cho kết quả trùng từng byte |
+
+**Lỗi tìm thấy và đã sửa**
+
+| # | Lỗi | Sửa |
+| --- | --- | --- |
+| 1 | Table 3 trong file khung bài viết làm tròn sai 4 ô (gõ tay từ CSV 4 chữ số): precision lớp 0 và accuracy của Dummy (0.628 → 0.627), F1 lớp 0 của RF (0.809 → 0.808), Brier của LR (0.152 → 0.151) | Sửa theo giá trị tính lại từ file dự đoán |
+| 2 | Ghi chú mục 3.3 của file khung ghi mọi mô hình chạy scikit-learn 1.6.1; thực tế LR chạy 1.9.1 | Ghi đúng hai phiên bản và kết quả s1 (chạy lại LR bằng 1.6.1 cho dự đoán giống hệt) |
+| 3 | RF được chọn cấu hình bằng CV với 100 cây nhưng mô hình cuối có 300 cây; grid RF chỉ có 4 cấu hình. Chưa có chỗ nào nhắc nhóm báo cáo điều này (đề bắt buộc nêu cách chọn siêu tham số) | Thêm vào ghi chú mục 3.3, kèm grid của DT |
+| 4 | Bản nháp Section 3 vẫn ghi phân tích độ nhạy dòng bất thường là "future work", không nêu thời điểm dự đoán dự kiến, và không nói rõ split có phân tầng không | Thêm kết quả s8, câu "intended prediction point is booking creation", và mô tả 15 split ứng viên. Châu cần đọc lại ba câu này |
+| 5 | `feature_policy.csv` và script của Châu vẫn ghi "provisional booking-time allowlist" dù danh sách đã chốt | Đổi thành "booking-time allowlist (team decision)" ở cả script và CSV |
+| 6 | `member1_lr_results/README.md` không cảnh báo về hệ số biến tổng và biến thành phần | Thêm dẫn tới s9 |
+| 7 | `docs/README.md` trống | Thêm mục lục các tài liệu |
+
+**Rủi ro còn lại cho nhóm**
+
+- Độ dài: bảng và hình bắt buộc chiếm khoảng 3,2 trang; phần chữ còn khoảng 3–4,5 trang cho 5 mục. Nếu vượt 8 trang, rút gọn Table 2 hoặc bỏ bớt các dòng theo khách sạn ở Table 1 trước khi cắt Data and method.
+- Chưa có slide và video; chưa có ba mục viết bắt buộc (Ethical statement, AI disclosure, bảng đóng góp đã đồng ý).
+- Hai bài tham khảo chưa xác nhận Scopus/WoS (Rahmawati 2025, Baroah 2024).
+- Ba quyết định còn mở: spline cho lead_time, tỉ lệ chi phí cho RQ3, duyệt RQ1–RQ3.

@@ -272,7 +272,7 @@ def main():
     split_ids.to_csv(out_dir / "split_row_ids.csv", index=False)
 
     feature_policy = [
-        {"source_feature": c, "decision": "INCLUDE", "reason": "provisional booking-time allowlist"}
+        {"source_feature": c, "decision": "INCLUDE", "reason": "booking-time allowlist (team decision)"}
         for c in NUMERIC_FEATURES + CATEGORICAL_FEATURES
     ] + [
         {"source_feature": c, "decision": "EXCLUDE", "reason": reason}
