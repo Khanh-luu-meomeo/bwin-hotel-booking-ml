@@ -1,0 +1,10 @@
+Booking_Attribute,Level_or_Unit,RF_SHAP_Rank_Full,RF_Mean_Abs_SHAP_Attribute,RF_SHAP_Sign,LR_OR_With_Deposit,LR_OR_Without_Deposit,LR_OR_Sign,Same_Sign
+deposit_type,Non Refund (vs No Deposit),1,0.1022,+,"363.32 [103.88, 1270.72]",not in model,+,Yes
+customer_type,Contract (vs Transient),2,0.0367,-,"0.38 [0.27, 0.53]","0.21 [0.11, 0.42]",-,Yes
+customer_type,Transient-Party (vs Transient),2,0.0367,-,"0.57 [0.29, 1.13]","0.14 [0.09, 0.22]",-,Yes
+lead_time,per +100 days,3,0.034,+,"1.41 [1.20, 1.66]","1.62 [1.44, 1.82]",+,Yes
+market_segment,Groups (vs Direct),5,0.0307,+,"1.78 [1.08, 2.94]","10.72 [7.80, 14.73]",+,Yes
+market_segment,Online TA (vs Direct),5,0.0307,+,"2.68 [2.09, 3.43]","2.48 [1.75, 3.51]",+,Yes
+previous_cancellations,per booking,6,0.0215,+,"15.76 [3.56, 69.82]","22.31 [5.55, 89.59]",+,Yes
+previous_bookings_not_canceled,per booking,14,0.0033,-,"0.55 [0.33, 0.92]","0.50 [0.29, 0.84]",-,Yes
+is_repeated_guest,yes (vs no),20,0.0021,-,"0.44 [0.24, 0.79]","0.30 [0.17, 0.54]",-,Yes

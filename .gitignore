@@ -1,0 +1,4 @@
+member3_rf_dt_results/*.joblib
+__pycache__/
+.ipynb_checkpoints/
+*.zip
