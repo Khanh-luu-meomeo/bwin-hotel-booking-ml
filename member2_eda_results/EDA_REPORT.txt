@@ -54,6 +54,6 @@ Column list: hotel, is_canceled, lead_time, arrival_date_year, arrival_date_mont
   - Which columns are available at that time?
   - Missing-value plan + anomaly/exclusion rules with justification.
   - Duplicate policy (do not automatically drop all).
-  - Train/test split fixed at 80/20 (stratify target; random_state=42)
+  - Train/test split about 80/20 (random_state=42); the final split is group-aware, see PREPROCESSING_REPORT.txt
   - Fit imputers, encoders and scalers on TRAIN ONLY via sklearn Pipeline.
   - Share one common split and preprocessing plan with Member 1 and 3.

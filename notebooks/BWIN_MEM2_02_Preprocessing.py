@@ -43,7 +43,7 @@ RANDOM_STATE = 42
 TEST_SIZE = 0.20
 CANDIDATE_SPLITS = 15
 
-# These choices are PROVISIONAL until the group agrees on its cleaning policy.
+# Team decision (December 2026): keep these rows; they are flagged, not removed.
 # Keeping suspicious rows avoids silently deleting real bookings.
 DROP_ZERO_GUEST_ROWS = False
 DROP_NEGATIVE_ADR_ROWS = False
@@ -307,7 +307,7 @@ def main():
     )
 
     lines = [
-        "BWIN | MEMBER 2 | PROVISIONAL PREPROCESSING REPORT",
+        "BWIN | MEMBER 2 | PREPROCESSING REPORT",
         "=" * 66,
         f"Original rows: {len(raw):,}",
         f"Rows processed: {len(df):,}",
@@ -327,7 +327,7 @@ def main():
         "- This is not a temporal split and does not establish prospective performance.",
         "",
         "FEATURE AVAILABILITY / CAUTION",
-        "- Strict provisional allowlist chosen for booking-time prediction.",
+        "- Strict allowlist chosen for booking-time prediction.",
         "- Final status, room assignment, later booking changes and derived",
         "  is_room_changed are NOT used to train the models.",
         "- Country, ADR, special requests and parking spaces are held out",
@@ -340,14 +340,16 @@ def main():
         "MISSING DATA",
         "- Numeric: impute median based ONLY on training data; scale on TRAIN.",
         "- Categoricals: add __MISSING__ category; one-hot fit on TRAIN.",
-        "- Agent NA mapped to __MISSING_AGENT__; this does NOT assume",
-        "  the booking definitely used or did not use a travel agent.",
+        "- Agent NA mapped to __MISSING_AGENT__; the data article defines a NULL",
+        "  agent as a booking made without a travel agent.",
         "",
-        "AWAITING GROUP APPROVAL BEFORE FINAL METHODOLOGY",
-        "- Are 180 zero-guest and 1 negative-ADR rows excluded or retained?",
-        "- Do we accept keep-duplicates + group-aware holdout as baseline?",
-        "- Do Member 1 & 3 agree to use these provisional input features?",
-        "- Any sensitivity/temporal validation to be added later?",
+        "DECISIONS USED FOR ALL MODELS IN THIS REPOSITORY (December 2026)",
+        "- 180 zero-guest rows and 1 negative-ADR row: retained (flagged, not removed).",
+        "- Duplicates kept; group-aware holdout used by LR, DT and RF.",
+        "- The 23 input features above are used by every model.",
+        "- Sensitivity checks added in the model notebooks and checks/: temporal",
+        "  (train to 2016, test 2017), without deposit_type, by hotel, one row per",
+        "  repeated test profile.",
         "",
         "OUTPUTS",
         "- X_train.npz / X_test.npz: sparse encoded features",

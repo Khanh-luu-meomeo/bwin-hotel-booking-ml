@@ -173,7 +173,7 @@ def main():
     add("  - Which columns are available at that time?")
     add("  - Missing-value plan + anomaly/exclusion rules with justification.")
     add("  - Duplicate policy (do not automatically drop all).")
-    add("  - Train/test split fixed at 80/20 (stratify target; random_state=42)")
+    add("  - Train/test split about 80/20 (random_state=42); the final split is group-aware, see PREPROCESSING_REPORT.txt")
     add("  - Fit imputers, encoders and scalers on TRAIN ONLY via sklearn Pipeline.")
     add("  - Share one common split and preprocessing plan with Member 1 and 3.")
 
