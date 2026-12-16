@@ -1,0 +1,33 @@
+# Table 1. Dataset
+
+| Item               | Value                                                                                                                                                                                     |
+|:-------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Source             | Hotel Booking Demand dataset (Antonio et al., 2019a), Data in Brief, https://doi.org/10.1016/j.dib.2018.11.126                                                                            |
+| Licence            | CC BY 4.0 (data article); personal identifiers removed by the authors before release                                                                                                      |
+| Setting            | Two hotels in Portugal: a city hotel and a resort hotel                                                                                                                                   |
+| Arrival period     | July 2015 to August 2017                                                                                                                                                                  |
+| Rows (bookings)    | 119,390                                                                                                                                                                                   |
+| Original variables | 32 (including the target)                                                                                                                                                                 |
+| Model inputs       | 23 (14 numeric, 9 categorical); 388 columns after one-hot encoding                                                                                                                        |
+| Excluded variables | 10: reservation_status, reservation_status_date, assigned_room_type, booking_changes, days_in_waiting_list, total_of_special_requests, country, company, adr, required_car_parking_spaces |
+| Target             | is_canceled (1 = cancelled, 0 = not cancelled)                                                                                                                                            |
+| Class balance, all | cancelled 44,224 (37.04%); not cancelled 75,166 (62.96%)                                                                                                                                  |
+| City hotel         | 79,330 bookings, 41.73% cancelled                                                                                                                                                         |
+| Resort hotel       | 40,060 bookings, 27.76% cancelled                                                                                                                                                         |
+| Training set       | 95,605 bookings (80.08%), 36.99% cancelled                                                                                                                                                |
+| Test set           | 23,785 bookings (19.92%), 37.25% cancelled                                                                                                                                                |
+
+# Table 2. Preprocessing steps in the order applied
+
+|   Step | Operation                              | Detail                                                                                                                                             | Result                                                                |
+|-------:|:---------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------|
+|      1 | Load and validate                      | Read the CSV; check that is_canceled holds only 0 and 1                                                                                            | All 119,390 rows kept                                                 |
+|      2 | Flag anomalies (not removed)           | Count zero-guest rows, negative ADR and exact duplicates                                                                                           | 180 zero-guest, 1 negative ADR, 31,994 exact duplicates; all retained |
+|      3 | Engineer features                      | total_nights = weekend + week nights; total_guests = adults + children + babies (missing if any count is missing)                                  | 2 new variables; components kept                                      |
+|      4 | Recode agent                           | Agent ID as a category; missing ID as its own category                                                                                             | No agent ID is imputed                                                |
+|      5 | Select inputs                          | Keep a booking-time allowlist; drop outcome fields and fields that may be updated after booking                                                    | 23 inputs kept, 10 excluded                                           |
+|      6 | Group-aware split                      | Rows with identical input profiles stay in one partition; GroupShuffleSplit, 20% test, best of 15 candidate splits by size and class rate; seed 42 | 95,605 train / 23,785 test; 0 shared profiles                         |
+|      7 | Numeric preprocessing (train only)     | Median imputation, then standardisation                                                                                                            | 14 numeric inputs                                                     |
+|      8 | Categorical preprocessing (train only) | Constant '__MISSING__' imputation, then one-hot encoding; unseen test categories ignored                                                           | 9 categorical inputs; 388 columns in total                            |
+|      9 | Transform test set                     | Apply the training-fitted preprocessor to the test set                                                                                             | No test information used in fitting                                   |
+|     10 | Cross-validation                       | Steps 7 and 8 refit inside each training fold of 5-fold StratifiedGroupKFold (groups = identical input profiles)                                   | Used for tuning and threshold choice                                  |

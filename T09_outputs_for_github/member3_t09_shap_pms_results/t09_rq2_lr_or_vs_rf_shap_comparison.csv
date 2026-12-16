@@ -1,7 +1,0 @@
-RF_SHAP_Rank_Full,Booking_Attribute,RF_Mean_Abs_SHAP,RF_SHAP_Direction,LR_OR_With_Deposit,LR_OR_Without_Deposit,Cross_Model_Agreement
-1,deposit_type (Non Refund vs. No Deposit),0.1022,Positive (+ cancellation risk for Non Refund),"363.32 [103.88, 1270.72]",Excluded (sensitivity check),Strong agreement (caution: Non Refund 99.4% canceled; potential post-booking update)
-2,customer_type (Transient vs. Transient-Party / Contract),0.0367,Positive for Transient; Negative for Transient-Party,Transient-Party: 0.57; Contract: 0.38,Transient-Party: 0.14; Contract: 0.21,Strong agreement (Transient bookings carry higher cancellation association)
-3,lead_time (per +100 days in LR),0.034,Positive (+ longer lead time -> higher cancellation),"1.41 [1.20, 1.66]","1.62 [1.44, 1.82]",Strong agreement (consistent positive driver across both models)
-5,market_segment (Online TA / Groups vs. Direct),0.0307,Positive for Online TA & Groups; Negative for Direct,Online TA: 2.68; Groups: 1.78,Online TA: 2.48; Groups: 10.72,Strong agreement (Groups OR rises when deposit_type removed due to collinearity)
-6,previous_cancellations,0.0215,Positive (+ prior cancellations -> higher risk),"15.76 [3.56, 69.82]","22.31 [5.55, 89.59]",Strong agreement (high-impact behavioral history signal in both LR and RF)
-14,previous_bookings_not_canceled & is_repeated_guest,0.0033,Negative (- loyal/completed history -> lower risk),PrevNotCanc: 0.55; Repeated: 0.44,PrevNotCanc: 0.50; Repeated: 0.30,Strong agreement (protective loyalty effect confirmed by both methods)

@@ -1,0 +1,15 @@
+Item,Value
+Source,"Hotel Booking Demand dataset (Antonio et al., 2019a), Data in Brief, https://doi.org/10.1016/j.dib.2018.11.126"
+Licence,CC BY 4.0 (data article); personal identifiers removed by the authors before release
+Setting,Two hotels in Portugal: a city hotel and a resort hotel
+Arrival period,July 2015 to August 2017
+Rows (bookings),"119,390"
+Original variables,32 (including the target)
+Model inputs,"23 (14 numeric, 9 categorical); 388 columns after one-hot encoding"
+Excluded variables,"10: reservation_status, reservation_status_date, assigned_room_type, booking_changes, days_in_waiting_list, total_of_special_requests, country, company, adr, required_car_parking_spaces"
+Target,"is_canceled (1 = cancelled, 0 = not cancelled)"
+"Class balance, all","cancelled 44,224 (37.04%); not cancelled 75,166 (62.96%)"
+City hotel,"79,330 bookings, 41.73% cancelled"
+Resort hotel,"40,060 bookings, 27.76% cancelled"
+Training set,"95,605 bookings (80.08%), 36.99% cancelled"
+Test set,"23,785 bookings (19.92%), 37.25% cancelled"

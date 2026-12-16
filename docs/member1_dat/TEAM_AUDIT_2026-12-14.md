@@ -1,5 +1,7 @@
 # Rà soát toàn bộ repo, 14/12/2026 (Member 1, Đạt)
 
+Mục 1 đến 6 là kết quả rà soát lần đầu. Mục 7 ghi những gì đã sửa và kết quả rà soát lại.
+
 Phạm vi: mọi file trên `main` tại commit `fba7a1a`, sheet References_APA7, Task Tracker và sheet đăng ký của lớp. Mỗi con số dưới đây đều được chạy lại từ file trong repo.
 
 ## 1. Đối chiếu với đề bài (Track 2)
@@ -8,25 +10,25 @@ Phạm vi: mọi file trên `main` tại commit `fba7a1a`, sheet References_APA7
 | --- | --- | --- |
 | Một bài toán phân loại, dùng DT, RF hoặc LR | Đạt | LR (Đạt), DT và RF (Khánh); XGBoost đã bỏ |
 | Ít nhất 2 mô hình, có baseline | Đạt | Dummy, LR, DT, RF trong Table 3 |
-| Dữ liệu thật, nêu nguồn và licence | Thiếu licence | Section 3 chưa ghi licence (CC BY 4.0 của Data in Brief) |
+| Dữ liệu thật, nêu nguồn và licence | Đạt (sau sửa) | Section 3 và Table 1 ghi CC BY 4.0 |
 | Nói rõ cách chia dữ liệu, có stratify không | Đạt | Section 3: chia theo nhóm, xấp xỉ 80/20, không stratify chính xác |
 | Tiền xử lý chỉ fit trên train, ghi rõ trong bài | Đạt | Section 3; CV của cả LR, DT, RF fit lại trong từng fold |
 | Xử lý missing, mã hoá, chuẩn hoá | Đạt | Section 3 |
 | Tỷ lệ lớp và cách xử lý | Đạt | 37.04% hủy; không cân bằng lại, chọn ngưỡng trên OOF |
 | Precision, recall, F1 từng lớp, ROC-AUC | Đạt | Table 3A, 3B |
 | Siêu tham số, cách chọn, seed | Đạt | `lr_run_info.json`, `t08_run_info.json`, seed 42 |
-| Table 1 dữ liệu | **Chưa có** | Châu (T-11) |
-| Figure 1 sơ đồ pipeline | **Chưa có** | Châu (T-11) |
-| Table 2 các bước tiền xử lý theo thứ tự | **Chưa có** | Châu (T-11) |
-| Table 3 mọi chỉ số, mọi mô hình | Có, cần sửa dòng LR (mục 3.1) | Khánh |
+| Table 1 dữ liệu | Bản nháp (sau sửa) | `paper_exhibits/table1_dataset.csv`; Châu duyệt |
+| Figure 1 sơ đồ pipeline | Bản nháp (sau sửa) | `paper_exhibits/fig1_pipeline_300dpi.png`; Châu duyệt |
+| Table 2 các bước tiền xử lý theo thứ tự | Bản nháp (sau sửa) | `paper_exhibits/table2_preprocessing_steps.csv`; Châu duyệt |
+| Table 3 mọi chỉ số, mọi mô hình | Đạt (sau sửa dòng LR, mục 7) | Khánh |
 | Figure 2 confusion matrix | Có | `fig_t08_confusion_matrices_300dpi.png` |
 | Table 4 hệ số hoặc importance kèm diễn giải | Có số liệu; phần diễn giải bằng lời chưa viết | Đạt (OR), Khánh (SHAP) |
-| Importance không được đọc như nguyên nhân | Rủi ro | Cột "Strong agreement" trong T09 (mục 3.4) |
+| Importance không được đọc như nguyên nhân | Đã giảm rủi ro (mục 7) | Bảng RQ2 nay chỉ so dấu |
 | Hình 300 DPI | Đạt | Mọi PNG đều 300 DPI |
 | Ít nhất 20 tài liệu, 60% từ 2022 | Đạt, vừa đủ | Mục 5 |
 | Abstract 150 đến 200 từ, Intro, Related work | Chưa viết | Đạt (T-12) |
 | Results, Discussion, Conclusion | Chưa viết | Khánh (T-14) |
-| Ethical statement, AI disclosure, contribution statement | Có bản nháp ethics; hai mục còn lại chưa có | Châu, Khánh |
+| Ethical statement, AI disclosure, contribution statement | Có bản nháp ethics; AI disclosure và contribution statement chưa có | Châu, Khánh |
 | Working title trên sheet lớp | Đã điền | "Predicting Hotel Booking Cancellations Using Machine Learning" |
 
 ## 2. Kết quả chung đã kiểm lại
@@ -135,3 +137,25 @@ Nhiều ô tóm tắt trên sheet dùng cách nói chung chung như "cải thi�
 
 - `member1_lr_results/lr_run_info.json` có thêm `t_F1_exact` (0.3575703...). Dùng giá trị này cho ra đúng 0 khác biệt so với `y_pred` trong `lr_predictions.csv`.
 - Các kết quả khác của LR không đổi.
+
+## 7. Đã sửa trong lần thứ hai (14/12, tối) và kết quả rà soát lại
+
+Mọi sửa đổi nằm trên nhánh `member1-dat-audit`. Notebook của Khánh được chạy lại bằng đúng phiên bản Khánh đã dùng (scikit-learn 1.6.1, shap 0.54.1) để kết quả không bị lệch.
+
+| Mục | Đã làm | Kiểm tra lại |
+| --- | --- | --- |
+| 3.1 T08 Table 3B | Đọc `t_F1_exact` từ `lr_run_info.json`; thêm assert so với `lr_predictions.csv` | `dt_predictions.csv`, `rf_predictions.csv` và mọi bảng khác trùng từng byte với bản cũ; chỉ dòng LR trong Table 3B đổi, nay TP/FP/FN/TN = 6,371 / 3,337 / 2,489 / 11,588, khớp hình confusion matrix và bảng của Đạt |
+| 3.2 T09 Figure SHAP (a) | Sắp `raw_comparison_df` theo `Rank_Full` | Hình hiện đúng 10 thuộc tính hạng 1 đến 10; legend không còn đè thanh |
+| 3.3 T09 Figure SHAP (b) | Legend lấy cỡ mẫu thật (1,351 City, 649 Resort); bỏ thanh "hotel" | Đã xem lại hình |
+| 3.4 T09 cột "Strong agreement" | Thay bằng so sánh dấu: dấu SHAP (tương quan giá trị và SHAP) và dấu OR, cột `Same_Sign`; mỗi mức của biến phân loại một dòng; is_repeated_guest có thứ hạng riêng | Cả 9 dòng cùng dấu. Lưu ý: OR của Transient-Party khi có deposit_type là 0.57 [0.29, 1.13], khoảng tin cậy chứa 1 |
+| 3.4 T09 PMS | Thêm cột `Non_Refund_Share_of_Flagged_%`; ngưỡng của RF và LR đọc từ file, không gán cứng | RF ở ngưỡng 0.60: 85.0% booking bị gắn cờ là Non Refund; 0.70: 90.5%; 0.80: 94.6% |
+| 3.5 T08 và T09 trên máy khác Colab | Ô tải zip của Colab chỉ chạy khi có `google.colab` | Cả hai notebook chạy hết, 0 lỗi |
+| Giá trị SHAP | Không đổi | Trùng tuyệt đối với bản của Khánh (chênh lệch lớn nhất 0.0) |
+| Thư mục T09 | `T09_outputs_for_github/member3_t09_shap_pms_results/` chuyển về `member3_t09_shap_pms_results/`, đúng nơi notebook ghi ra | |
+| 3.6 Section 3 | Thêm nguồn, licence, giai đoạn dữ liệu; sửa câu "available at booking creation"; tỷ lệ hủy của dòng trùng; agent thiếu là "không có agent"; mô tả CV fit lại trong fold; hạn chế của arrival year; quyết định giữ dòng bất thường; sửa trích dẫn thành Antonio et al. (2019a); bỏ dấu gạch dài | Đọc lại toàn bộ bản nháp |
+| Bảng và hình bắt buộc còn thiếu | `paper_exhibits/make_exhibits.py` sinh Table 1, Table 2 và Figure 1 (300 DPI) từ file của Member 2 | Mọi con số đọc từ file, không gõ tay; Châu cần duyệt nội dung |
+| 3.7 README | README gốc có thứ tự chạy, phiên bản thư viện, nguồn của từng bảng và hình | Mọi đường dẫn trong README đều tồn tại |
+| Tracker | T-03: Done; T-13: In Progress kèm ghi chú | |
+| Trang HTML ngày 9/12 | Cập nhật kết quả cuối, RQ hiện hành, mục A.2; đánh dấu mục E là bản nháp cũ | |
+
+Chưa sửa vì cần cả nhóm quyết định: thay hoặc bỏ dòng 17 và 22 trong References; giả định 100 và 15 trong `simulate_decision_thresholds`; có dùng phân tích loại bỏ các dòng bất thường hay không; ai duyệt Table 1, Table 2 và Figure 1.
