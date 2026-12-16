@@ -281,7 +281,8 @@ def main():
     pd.DataFrame(feature_policy).to_csv(out_dir / "feature_policy.csv", index=False)
 
     summary = {
-        "prediction_timing": "PMS_RECORD_EXCLUDING_POST_BOOKING_FIELDS",
+        "prediction_timing": "AT_BOOKING_CREATION",
+        "prediction_timing_note": "Intended decision point (team decision). The dataset stores each booking as it stood shortly before arrival (Antonio et al., 2019a), so booking-time availability is approximated by the 23-input allowlist, which excludes post-booking fields.",
         "source_csv": str(source),
         "rows_original": len(raw),
         "rows_after_optional_exclusion": len(df),

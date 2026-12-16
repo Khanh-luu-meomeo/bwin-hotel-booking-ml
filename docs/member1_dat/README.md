@@ -15,6 +15,7 @@ This folder holds Member 1's work for the BWIN final assignment (Track 2, hotel 
 | Vietnamese ready-to-use summary for the team | `docs/member1_dat/README_VI.md` |
 | Audit of every member's outputs against the brief (14 Dec) | `docs/member1_dat/TEAM_AUDIT_2026-12-14.md` |
 | Third audit on main, independent checks, effect of repeated test rows (16 Dec) | `docs/member1_dat/TEAM_AUDIT_2026-12-16.md` |
+| Team decisions checked against the repository, and the Track 2 brief checklist (16 Dec, Vietnamese) | `docs/member1_dat/TEAM_DECISIONS_AND_BRIEF_CHECKLIST.md` |
 
 ## Task status
 

@@ -1,5 +1,6 @@
 {
-  "prediction_timing": "PMS_RECORD_EXCLUDING_POST_BOOKING_FIELDS",
+  "prediction_timing": "AT_BOOKING_CREATION",
+  "prediction_timing_note": "Intended decision point (team decision). The dataset stores each booking as it stood shortly before arrival (Antonio et al., 2019a), so booking-time availability is approximated by the 23-input allowlist, which excludes post-booking fields.",
   "source_csv": "/Users/vuonghongchau/Downloads/BWIN PROJECT/hotel_bookings.csv",
   "rows_original": 119390,
   "rows_after_optional_exclusion": 119390,

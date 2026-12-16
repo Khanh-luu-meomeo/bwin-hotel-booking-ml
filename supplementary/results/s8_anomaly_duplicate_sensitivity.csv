@@ -1,0 +1,19 @@
+Model,Training_rows,N_train,Test_rows,N_test,ROC_AUC,PR_AUC,F1_cancel_at_main_threshold,ROC_AUC_change_vs_baseline_same_test
+Logistic Regression,Baseline,95605,Full test,23785,0.8263,0.7964,0.6862,0.0
+Logistic Regression,Baseline,95605,Test without anomalous rows,23738,0.8262,0.7967,0.6866,0.0
+Logistic Regression,Baseline,95605,Test without repeated rows,17482,0.7609,0.5751,0.5633,0.0
+Logistic Regression,A: no anomalous rows,95471,Test without anomalous rows,23738,0.8263,0.7968,0.687,0.0
+Logistic Regression,B: no repeated rows,69914,Full test,23785,0.816,0.7885,0.6862,-0.0103
+Logistic Regression,B: no repeated rows,69914,Test without repeated rows,17482,0.7588,0.569,0.5585,-0.0021
+Decision Tree,Baseline,95605,Full test,23785,0.8307,0.7847,0.696,0.0
+Decision Tree,Baseline,95605,Test without anomalous rows,23738,0.8309,0.7851,0.6962,0.0
+Decision Tree,Baseline,95605,Test without repeated rows,17482,0.767,0.5597,0.578,0.0
+Decision Tree,A: no anomalous rows,95471,Test without anomalous rows,23738,0.8306,0.7853,0.6966,-0.0003
+Decision Tree,B: no repeated rows,69914,Full test,23785,0.8256,0.7716,0.6936,-0.005
+Decision Tree,B: no repeated rows,69914,Test without repeated rows,17482,0.7673,0.5546,0.5784,0.0002
+Random Forest,Baseline,95605,Full test,23785,0.8534,0.8211,0.7097,0.0
+Random Forest,Baseline,95605,Test without anomalous rows,23738,0.8534,0.8215,0.7101,0.0
+Random Forest,Baseline,95605,Test without repeated rows,17482,0.788,0.6121,0.5928,0.0
+Random Forest,A: no anomalous rows,95471,Test without anomalous rows,23738,0.8533,0.8209,0.7103,-0.0001
+Random Forest,B: no repeated rows,69914,Full test,23785,0.8437,0.8116,0.7023,-0.0097
+Random Forest,B: no repeated rows,69914,Test without repeated rows,17482,0.7857,0.6074,0.5892,-0.0023
