@@ -9,7 +9,7 @@ Provides standardized data loading, leak-free group-aware k-fold
 cross-validation (refitting preprocessing inside every training fold),
 holdout test evaluation metrics, aligned prediction serialization,
 hotel-segment robustness analysis, PMS decision-threshold simulation, and
-300-DPI publication-grade figures.
+300-DPI figures.
 """
 
 from pathlib import Path

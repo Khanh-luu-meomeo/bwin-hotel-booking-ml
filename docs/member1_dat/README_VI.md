@@ -16,6 +16,7 @@ Bản này tóm tắt toàn bộ phần của Đạt để cả nhóm dùng ngay
 | Các vấn đề phương pháp cả nhóm cần quyết | `METHOD_NOTES_FOR_TEAM.md` |
 | Nhận xét về khung đánh giá T-05 của Khánh | `REVIEW_OF_M3_T05.md` |
 | Rà soát toàn bộ repo của cả nhóm, đối chiếu đề, và các sửa đổi (14/12) | `TEAM_AUDIT_2026-12-14.md` |
+| Rà soát lần ba trên `main` (16/12): kiểm tra độc lập, ảnh hưởng của dòng trùng | `TEAM_AUDIT_2026-12-16.md` |
 
 ## 2. Trạng thái công việc
 
