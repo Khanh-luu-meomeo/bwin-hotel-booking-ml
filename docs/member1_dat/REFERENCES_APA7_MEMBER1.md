@@ -36,6 +36,15 @@ The rubric marks literature on both method and domain; rows 1 to 8 are all domai
 | Sánchez-Medina, A. J., & C-Sánchez, E. (2020). Using machine learning and big data for efficient forecasting of hotel booking cancellations. *International Journal of Hospitality Management, 89*, 102546. https://doi.org/10.1016/j.ijhm.2020.102546 | Domain | No (counts against the 60%) | Booking-time variables; only if the ratio allows |
 | Moro, S., Cortez, P., & Rita, P. (2014). A data-driven approach to predict the success of bank telemarketing. *Decision Support Systems, 62*, 22–31. https://doi.org/10.1016/j.dss.2014.03.001 | Method | Foundational | Business classification workflow; lecturer's seed reading |
 
+## Final status of the team list (16 December 2026)
+
+Rows 17 (no Crossref record) and 22 (XGBoost, not used) are marked "Loại" in the sheet. Two method papers that the notebooks rely on were added as rows 23 and 24, both checked on Crossref:
+
+- Kapoor, S., & Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. *Patterns, 4*(9), Article 100804. https://doi.org/10.1016/j.patter.2023.100804
+- van den Goorbergh, R., van Smeden, M., Timmerman, D., & Van Calster, B. (2022). The harm of class imbalance corrections for risk prediction models: Illustration and simulation using logistic regression. *Journal of the American Medical Informatics Association, 29*(9), 1525–1534. https://doi.org/10.1093/jamia/ocac093
+
+The list now has 22 kept entries, 18 of them from 2022 or later (81.8%). The sheet's counter formulas skip rows marked "Loại". Every entry still has to be read before it is cited, and every cited entry must appear in the paper.
+
 ## C. Other seed readings from the brief (metadata checked on Crossref, not yet read)
 
 The brief lists 10 seed readings. Four are already in section B (the two Dinh et al. 2026 papers, Dinh and Pham 2026, and Moro et al. 2014). The other six are method papers that use the same model families. Cite one only after reading it.

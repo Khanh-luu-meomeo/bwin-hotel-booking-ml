@@ -94,13 +94,13 @@ Luôn viết "gắn với" (associated with), không viết "gây ra", cho odds 
 - Cần sửa: cột Threshold ghi 0.50 khi truyền y_pred từ ngưỡng khác; thiếu chỉ số lớp 0; CV cố định ngưỡng 0.5; giả định 100 và 15 trong mô phỏng ngưỡng chưa có nguồn.
 - Khi gọi cho LR: dùng `t_F1_exact` trong `member1_lr_results/lr_run_info.json` (0.35757...), không gán cứng 0.358.
 
-## 9. Trích dẫn (T-13)
+## 9. Trích dẫn (T-13), trạng thái 16/12
 
-- Còn 16 bài dùng được, 14 bài từ 2022 trở đi; tỷ lệ 60% đạt vì tài liệu nền tảng không tính.
-- Đã sửa trên sheet: dòng 9 thêm số kỳ (1); dòng 16 sửa thành "Duong, T. N., & Phan, D. T. (2026) ... 28(2), Article 54."
-- Dòng 17 (Sugiartawan & Wardani, 2025) không có DOI trên Crossref: cần thay.
-- Dòng 10 và 14: chưa xác nhận Scopus hoặc WoS, kiểm tra trước khi dùng.
-- Ứng viên đã kiểm metadata: mục B và C trong `REFERENCES_APA7_MEMBER1.md`.
+- 22 bài được giữ, 18 bài từ 2022 trở đi (81.8%); mọi DOI có trên Crossref. Ô đếm trên sheet bỏ qua dòng ghi "Loại".
+- Dòng 17 (không có trên Crossref) và 22 (XGBoost, không dùng) ghi "Loại".
+- Dòng 23 và 24 là hai bài phương pháp: Kapoor & Narayanan (2023) về rò rỉ dữ liệu, van den Goorbergh et al. (2022) về cân bằng lớp.
+- Dòng 10 và 14: chưa xác nhận được Scopus hoặc WoS.
+- Bài nào được trích trong paper thì phải đọc toàn văn; bài nào có trong danh sách thì phải được trích.
 
 ## 10. Quy định AI và việc Đạt tự làm
 

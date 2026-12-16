@@ -47,7 +47,7 @@ Chỉ số khi mỗi hồ sơ chỉ tính một lần (`checks/test_duplicate_se
 | --- | --- |
 | Phân tích: mô hình, baseline, chỉ số theo lớp, seed, chống rò rỉ, Table 1 đến 4, Figure 1 và 2 | Đủ trên repo. Table 1, Table 2, Figure 1 đang chờ Châu duyệt |
 | Kiểm tra độ vững: theo thời gian, bỏ deposit_type, theo khách sạn, theo dòng trùng | Đủ |
-| Tài liệu tham khảo | Sheet chưa đổi từ 14/12: dòng 17 (không có trên Crossref) và 22 (XGBoost) vẫn còn. Bỏ hai dòng này còn đúng 20 bài, 80% từ 2022; chưa có bài dự phòng |
+| Tài liệu tham khảo | Đã xong (mục 6): 22 bài được giữ, 18 bài từ 2022 (81.8%), mọi DOI có trên Crossref |
 | Bài viết: Abstract, Introduction, Related work, Results, Discussion, Conclusion | Chưa có trên repo |
 | Ethical statement | Có bản nháp trong Section 3 |
 | AI disclosure, contribution statement | Chưa có |
@@ -68,3 +68,14 @@ Chỉ số khi mỗi hồ sơ chỉ tính một lần (`checks/test_duplicate_se
 - Thay giả định doanh thu 100 và chi phí 15 trong `simulate_decision_thresholds`, hoặc ghi rõ là giả định.
 - `member2_eda_results/EDA_REPORT.txt` mục [7] còn ghi "80/20 stratify"; `PREPROCESSING_REPORT.txt` còn ghi "PROVISIONAL". Hai file này do script của Châu sinh ra, nên cần sửa trong script rồi chạy lại.
 - AI disclosure phải ghi đúng phần việc AI đã làm: code của notebook LR, các bản sửa T08 và T09, Table 1, Table 2, Figure 1, phần sửa Section 3 và các báo cáo rà soát.
+
+## 6. Hoàn thiện thêm ngày 16/12 (sau lần rà soát)
+
+| Việc | Kết quả |
+| --- | --- |
+| References | Dòng 17 và 22 đánh dấu "Loại" (giữ lại để có lịch sử). Thêm dòng 23 Kapoor & Narayanan (2023) và dòng 24 van den Goorbergh et al. (2022), đều đã kiểm trên Crossref; hai bài này là căn cứ cho cách chia dữ liệu và việc không cân bằng lại lớp. Công thức đếm sửa thành đếm dòng 6 đến 60 và bỏ qua dòng "Loại": 18/22 = 81.8% |
+| Task Tracker | T-06 mô tả lại đúng với code (chia theo nhóm, 23 biến, không dùng is_room_changed); T-09, T-10 Done; T-11 In Progress; T-13 Done |
+| Báo cáo của Member 2 | `PREPROCESSING_REPORT.txt` bỏ chữ "PROVISIONAL", ghi các quyết định đã dùng cho mọi mô hình, sửa câu về agent thiếu; `EDA_REPORT.txt` sửa câu "80/20 stratify". Sửa đồng thời trong hai script sinh ra báo cáo, chỉ đổi chữ, dữ liệu và kết quả không đổi |
+| T05 | Giữ nguyên phần tính toán: T08 và T09 gọi trực tiếp, và Table 3 của T08 đã có chỉ số theo từng lớp |
+
+Các mục chưa làm được bằng code: bài viết (Abstract, Introduction, Related work, Results, Discussion, Conclusion), AI disclosure, contribution statement, video, và xác nhận đề tài trước 20/12. Phần diễn giải kết quả theo đề phải do nhóm tự viết.

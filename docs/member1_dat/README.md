@@ -23,7 +23,7 @@ This folder holds Member 1's work for the BWIN final assignment (Track 2, hotel 
 | T-03 Research questions | Final draft in `RESEARCH_QUESTIONS.md`; RQ1 limited to LR and RF to fit the brief's Track 2 method list | Approval by Chau and Khanh; decision on XGBoost |
 | T-07 Logistic Regression | Notebook runs end to end on Member 2's split; outputs committed | Dat re-runs it locally and writes the interpretation himself |
 | References rows 2 to 8 | Filled in the team sheet; all 7 DOIs checked on Crossref | Full-text reading of the papers marked ABS or SEC |
-| T-13 Reference review | Rows 1 to 17 checked on Crossref; two citations corrected in the sheet; row 17 has no Crossref record; 15 more checked candidates in `REFERENCES_APA7_MEMBER1.md` | 20 usable entries after rows 18 to 21 were added; drop rows 17 and 22 |
+| T-13 Reference review | Rows 1 to 17 checked on Crossref; two citations corrected in the sheet; row 17 has no Crossref record; 15 more checked candidates in `REFERENCES_APA7_MEMBER1.md` | Done 16 Dec: 22 kept entries, 18 from 2022 or later (81.8%); rows 17 and 22 marked excluded; two method papers added |
 | T-12 Introduction, Related work, Abstract | Outline with sources per paragraph | The text itself, written by Dat; the abstract needs Khanh's comparison table |
 
 ## How to run the notebook
