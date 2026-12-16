@@ -1,13 +1,13 @@
 """
 BWIN Final Assignment | Member 2 | Step 2: Booking-time preprocessing
 ====================================================================
-Research decision: predict cancellation risk AT BOOKING CREATION (Option 1).
-
+Research decision: intended prediction at booking creation using retrospective PMS records.
+Booking-time feature availability is not fully verified.
 SAFETY / RESEARCH RULES
 - Reads hotel_bookings.csv; NEVER overwrites it.
-- Never drops suspected duplicate bookings or questionable records by default.
-- Uses a conservative allowlist of features plausibly known at booking creation.
-- Does NOT use final reservation status, assigned room or post-booking changes.
+- Uses 23 selected PMS attributes; booking-time availability is not fully verified.
+- Retains deposit_type in the baseline, with a no-deposit_type sensitivity check.
+- Excludes final outcome fields and selected post-booking variables.
 - Splits identical feature profiles into the SAME train/test partition to avoid
   obvious overlap. This approximates 80/20 and target stratification; it is NOT
   exactly the ordinary train_test_split(..., stratify=y) procedure.
@@ -48,8 +48,9 @@ CANDIDATE_SPLITS = 15
 DROP_ZERO_GUEST_ROWS = False
 DROP_NEGATIVE_ADR_ROWS = False
 
-# Explicit booking-time allowlist: by default, uncertain post-booking fields
-# are EXCLUDED. All remaining source columns not listed here are ignored.
+# Retrospective PMS feature allowlist, not a verified booking-creation snapshot.
+# deposit_type remains included despite uncertain booking-time availability.
+# All other source columns not listed here are ignored.
 NUMERIC_FEATURES = [
     "lead_time",
     "arrival_date_year",
@@ -271,18 +272,33 @@ def main():
     })
     split_ids.to_csv(out_dir / "split_row_ids.csv", index=False)
 
-    feature_policy = [
-        {"source_feature": c, "decision": "INCLUDE", "reason": "provisional booking-time allowlist"}
-        for c in NUMERIC_FEATURES + CATEGORICAL_FEATURES
-    ] + [
+    
+feature_policy = [
+    {
+        "source_feature": c,
+        "decision": "INCLUDE",
+        "reason": (
+            "Retained in baseline; booking-time availability uncertain; sensitivity tested"
+            if c == "deposit_type"
+            else "Retained PMS attribute; booking-time availability not fully verified"
+        ),
+    }
+    for c in NUMERIC_FEATURES + CATEGORICAL_FEATURES
+] + [
         {"source_feature": c, "decision": "EXCLUDE", "reason": reason}
         for c, reason in EXCLUDED_REASONS.items() if c in raw.columns
     ]
     pd.DataFrame(feature_policy).to_csv(out_dir / "feature_policy.csv", index=False)
 
-    summary = {
-        "prediction_timing": "AT_BOOKING_CREATION",
-        "prediction_timing_note": "Intended decision point (team decision). The dataset stores each booking as it stood shortly before arrival (Antonio et al., 2019a), so booking-time availability is approximated by the 23-input allowlist, which excludes post-booking fields.",
+summary = {    
+"prediction_timing": "AT_BOOKING_CREATION",
+"prediction_timing_note": (
+    "The intended prediction point is booking creation. "
+    "The dataset contains retrospective PMS records, so "
+    "booking-time availability cannot be verified for every feature. "
+    "deposit_type is retained in the baseline, with a separate "
+    "no-deposit_type sensitivity analysis."
+),
         "source_csv": str(source),
         "rows_original": len(raw),
         "rows_after_optional_exclusion": len(df),
@@ -327,8 +343,10 @@ def main():
         "- No booking IDs exist; grouping may combine distinct bookings.",
         "- This is not a temporal split and does not establish prospective performance.",
         "",
-        "FEATURE AVAILABILITY / CAUTION",
-        "- Strict allowlist chosen for booking-time prediction.",
+        "FEATURE AVAILABILITY / CAUTION",      
+        "- The 23 inputs are selected from retrospective PMS records.",
+        "- deposit_type is retained in the baseline model.",
+        "- Its booking-time availability is uncertain; sensitivity is reported.",
         "- Final status, room assignment, later booking changes and derived",
         "  is_room_changed are NOT used to train the models.",
         "- Country, ADR, special requests and parking spaces are held out",
