@@ -247,7 +247,7 @@ const body = [
   placeholder("[Nhóm tự viết.]"),
 
   h1("References"),
-  note("Danh sách đủ 22 mục còn giữ trong sheet + Breiman (2001) là tài liệu nền tảng nếu nhóm trích RF (DOI đã kiểm trên Crossref). Chỉ giữ mục thực sự được trích trong bài. Cần xử lý: Rahmawati & Nurohim (2025) và Baroah & Hakim (2024) chưa xác nhận Scopus/WoS; C.-Sánchez et al. (2022) thiếu tên biên tập và tên tùng thư; tên tác giả C-Sánchez đang viết ba kiểu khác nhau, phải thống nhất theo bài gốc. Nếu bỏ hai mục chưa xác nhận chỉ mục thì còn đúng 20, nên đọc thêm 2–3 bài trong danh sách gợi ý của giảng viên để có dư."),
+  note("Danh sách đủ 22 mục còn giữ trong sheet + Breiman (2001) là tài liệu nền tảng nếu nhóm trích RF (DOI đã kiểm trên Crossref). Chỉ giữ mục thực sự được trích trong bài. Cần xử lý: Rahmawati & Nurohim (2025) và Baroah & Hakim (2024) đã kiểm là tạp chí SINTA, không thuộc Scopus/WoS (bài thay thế: mục E của REFERENCES_APA7_MEMBER1.md); C.-Sánchez et al. (2022) thiếu tên biên tập và tên tùng thư; tên tác giả C-Sánchez đang viết ba kiểu khác nhau, phải thống nhất theo bài gốc. Bỏ hai mục này thì còn đúng 20."),
   ...refs.map(refPara),
 
   h1("Contribution statement"),
