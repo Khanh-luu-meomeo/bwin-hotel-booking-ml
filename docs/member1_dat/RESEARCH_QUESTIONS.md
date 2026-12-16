@@ -35,4 +35,4 @@ The tracker asks for three questions on model performance, cancellation factors,
 
 The team still has to agree which cost ratio is realistic and justify it.
 
-Scope note: the brief limits Track 2 classification to a decision tree, random forest or logistic regression. RQ1 therefore names LR and RF. If the team keeps XGBoost after asking the lecturer, add it back to RQ1.
+Scope note: the brief limits Track 2 classification to a decision tree, random forest or logistic regression. The team dropped XGBoost; RQ1 compares LR and RF, with a decision tree as an additional model in Table 3.

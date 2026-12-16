@@ -1,0 +1,4 @@
+Fit,Objective,Test_ROC_AUC,Max_abs_coef_diff_vs_lbfgs,Corr_test_prob_vs_committed,Max_abs_test_prob_diff_vs_committed
+Batch gradient descent (this script),0.453198,0.826331,0.03018,1.0,0.006538
+"scikit-learn lbfgs, same objective",0.453197,0.826337,0.0,1.0,0.009283
+Committed LR model (liblinear),,0.826333,,1.0,0.0

@@ -1,6 +1,6 @@
 # Supplementary analyses (16 December 2026)
 
-Five scripts that close the gaps found when the repository was compared with the course labs and the Track 2 brief. Each reads only committed files, writes to `supplementary/results/`, and uses seed 42. Run from the repository root:
+Seven scripts that close the gaps found when the repository was compared with the course labs and the Track 2 brief. Each reads only committed files, writes to `supplementary/results/`, and uses seed 42. Run from the repository root:
 
 ```
 python supplementary/s1_overfitting_check.py     # use scikit-learn 1.6.1 for an exact match with T08
@@ -8,6 +8,8 @@ python supplementary/s2_shallow_tree.py
 python supplementary/s3_lead_time_linearity.py
 python supplementary/s4_model_comparison_bootstrap.py
 python supplementary/s5_pms_value_cost_sensitivity.py
+python supplementary/s6_complexity_curves.py      # about 15 minutes on 2 cores
+python supplementary/s7_gradient_descent_lr.py    # about 3 minutes
 ```
 
 | Script | Gap it closes | Main output | Result (test set n = 23,785 unless stated) |
@@ -17,10 +19,14 @@ python supplementary/s5_pms_value_cost_sensitivity.py
 | s3 | Logistic regression assumption: lead_time linear in the log-odds was not tested | `s3_lead_time_linearity.csv`, `fig_s3_lead_time_linearity_300dpi.png` | Linearity rejected (likelihood-ratio chi2 = 452.7, df = 2, p < 0.001; AIC 90,482 vs 90,033). LR with a spline for lead_time: grouped 5-fold CV ROC-AUC 0.832 to 0.838 on training data; test 0.826 to 0.833 |
 | s4 | Differences between models were reported without uncertainty | `s4_model_comparison_bootstrap.csv` | Paired bootstrap, 2,000 resamples. RF minus LR: ROC-AUC +0.027 [0.024, 0.030]. DT minus LR: ROC-AUC +0.004 [0.001, 0.008] but PR-AUC -0.012 [-0.015, -0.008]. Same direction on one row per repeated profile |
 | s5 | The PMS "net gain" uses a value of 100 per catch and a cost of 15 per flag with no source | `s5_pms_value_cost_sensitivity.csv` | The best threshold moves from about 0.45 (ratio 2) to 0.05 to 0.11 (ratio 20); at the assumed ratio 6.67 it is 0.15 for LR. Descriptive only: thresholds here are read off the test set |
+| s6 | Course module "Model Evaluation & Overfitting": the classic train vs validation curve over model complexity was not shown | `s6_complexity_curves.csv`, `fig_s6_complexity_curves_300dpi.png` | Grouped 5-fold CV on training data. DT with min_samples_leaf = 1: validation ROC-AUC peaks at depth 12 (0.837) and falls to 0.731 for a fully grown tree, while train rises to 0.999. With min_samples_leaf = 25 the fall is small (0.841 at depth 12, 0.842 at depth 14, 0.829 fully grown; fold SD about 0.007). LR: validation peaks at C = 0.1 (0.832); C = 0.0001 underfits (0.779) |
+| s7 | Course LR lab fits logistic regression by gradient descent; the repository only used library solvers | `s7_gradient_descent_lr.csv`, `s7_gradient_descent_history.csv`, `fig_s7_gradient_descent_300dpi.png` | Batch gradient descent (learning rate 1.0, 40,000 steps) on the same L2-penalised log loss as C = 0.1 reaches objective 0.453198 vs 0.453197 for lbfgs; test ROC-AUC 0.8263 vs 0.8263 for the committed liblinear model; test probabilities differ by at most 0.007 |
 
 Notes for the team:
 
-- s2 and s3 are checks and illustrations. The models in Table 3 are unchanged.
+- s2, s3, s6 and s7 are checks and illustrations. The models in Table 3 are unchanged.
 - s3 shows a CV-supported improvement for LR. Adopting it would mean re-running the LR notebook, Table 3 (T08) and T09 with the spline version; that is a team decision before the Results section is written.
 - The fitted curves in the s3 figure hold the other terms at their most common value and are shifted to the observed mean, so the figure shows shape, not exact levels.
 - The interpretation of every number here is the team's own work (course rule on generative AI).
+- s6 uses its own grouped CV split, so its depth-12 value (0.841) differs slightly from T08's grid (0.838). Depth 14 is 0.0006 higher than depth 12, far inside one fold SD, so the s6 curve supports T08's choice rather than overturning it.
+- s7 is the bridge from the lab to the library: liblinear and lbfgs minimise the same penalised log loss that the lab minimises by gradient descent, they just converge in fewer steps. liblinear also penalises the intercept slightly, which explains the 0.007 probability gap.

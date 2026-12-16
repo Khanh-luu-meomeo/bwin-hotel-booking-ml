@@ -281,7 +281,7 @@ def main():
     pd.DataFrame(feature_policy).to_csv(out_dir / "feature_policy.csv", index=False)
 
     summary = {
-        "prediction_timing": "AT_BOOKING_CREATION",
+        "prediction_timing": "PMS_RECORD_EXCLUDING_POST_BOOKING_FIELDS",
         "source_csv": str(source),
         "rows_original": len(raw),
         "rows_after_optional_exclusion": len(df),

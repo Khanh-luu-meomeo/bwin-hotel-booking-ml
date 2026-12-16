@@ -2,6 +2,8 @@
 
 Reviewed by Dat on 12/12/2026. I ran the file locally against Chau's split and my `outputs/predictions/lr_predictions.csv`.
 
+Status on 16/12/2026: points 1 to 4 are handled in T08 (exact LR threshold, per-class metrics in Table 3, each model's threshold chosen on out-of-fold training predictions, XGBoost replaced by a decision tree). Point 5 is covered by `supplementary/s5_pms_value_cost_sensitivity.py`. Point 6 by `supplementary/s1` and the reliability results in Table 3 (ECE). Point 7 is stated in the root README. T05 itself is unchanged because T08 and T09 call it directly.
+
 ## What works
 
 - `verify_predictions_alignment` accepts the LR file: 23,785 rows, `test_row_id` 0..n-1, `y_true` equal to `y_test`.

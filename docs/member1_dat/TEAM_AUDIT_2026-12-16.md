@@ -95,3 +95,14 @@ Không tìm được trang học liệu của giảng viên trên web; đối ch
 | Lặp lại kết quả | Grid search L1 lệch ở chữ số thứ 5 giữa hai lần chạy | `random_state` cho liblinear; notebook chạy hai lần cho kết quả giống hệt |
 
 Việc nhóm cần quyết: có dùng LR với spline cho lead_time làm mô hình chính hay chỉ báo cáo như kiểm tra bổ sung. Gợi ý cho bài viết mà không cần code: một câu trong Method nêu rằng liblinear tối thiểu hoá cùng hàm log loss mà lab giải bằng gradient descent; một sơ đồ BPMN của quy trình PMS gắn cờ booking (kiến thức Business IT của môn) do nhóm tự vẽ.
+
+## 8. Rà soát lại sau PR #7 (16/12, 14:10)
+
+Trên bản clone sạch tại `1b033ef`: Table 3 tính lại khớp mọi ô; không có hồ sơ chung giữa train và test; năm script bổ sung, Table 1, Table 2, Figure 1 và kiểm tra dòng trùng chạy lại cho file giống hệt; 16 hình đều 300 DPI; ba notebook không có lỗi; mọi đường dẫn trong hai README tồn tại.
+
+Đã sửa trong lần này:
+
+- Đồng bộ tài liệu: `METHOD_NOTES_FOR_TEAM.md` có cột trạng thái cho 13 mục; `README_VI.md` mục 7 chỉ còn các việc thật sự còn mở; `REVIEW_OF_M3_T05.md` ghi các điểm đã xử lý; câu về XGBoost trong `RESEARCH_QUESTIONS.md` cập nhật theo quyết định của nhóm.
+- `run_summary.json` và script của Member 2: `prediction_timing` đổi từ "AT_BOOKING_CREATION" thành "PMS_RECORD_EXCLUDING_POST_BOOKING_FIELDS", khớp với Section 3. Table 1, Table 2 và Figure 1 chạy lại không đổi.
+
+Hạn chế mới cần ghi trong bài: kiểm tra theo thời gian (train đến 2016, test 2017) của cả ba mô hình dùng siêu tham số và ngưỡng đã chọn trên tập train ngẫu nhiên, vốn có cả booking năm 2017. Kết quả theo thời gian vì vậy có thể hơi lạc quan.
