@@ -17,6 +17,7 @@ Bản này tóm tắt toàn bộ phần của Đạt để cả nhóm dùng ngay
 | Nhận xét về khung đánh giá T-05 của Khánh | `REVIEW_OF_M3_T05.md` |
 | Rà soát toàn bộ repo của cả nhóm, đối chiếu đề, và các sửa đổi (14/12) | `TEAM_AUDIT_2026-12-14.md` |
 | Rà soát lần ba trên `main` (16/12): kiểm tra độc lập, ảnh hưởng của dòng trùng | `TEAM_AUDIT_2026-12-16.md` |
+| Phân tích bổ sung theo kiến thức đã học (overfitting, cây depth 3, tuyến tính lead_time, bootstrap, độ nhạy PMS) | `supplementary/README.md` |
 
 ## 2. Trạng thái công việc
 

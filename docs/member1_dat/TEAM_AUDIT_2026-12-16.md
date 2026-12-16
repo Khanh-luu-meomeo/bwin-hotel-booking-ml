@@ -79,3 +79,19 @@ Chỉ số khi mỗi hồ sơ chỉ tính một lần (`checks/test_duplicate_se
 | T05 | Giữ nguyên phần tính toán: T08 và T09 gọi trực tiếp, và Table 3 của T08 đã có chỉ số theo từng lớp |
 
 Các mục chưa làm được bằng code: bài viết (Abstract, Introduction, Related work, Results, Discussion, Conclusion), AI disclosure, contribution statement, video, và xác nhận đề tài trước 20/12. Phần diễn giải kết quả theo đề phải do nhóm tự viết.
+
+## 7. Đối chiếu với kiến thức đã học và cải thiện (16/12, chiều)
+
+Không tìm được trang học liệu của giảng viên trên web; đối chiếu dựa trên nội dung LR Lab và Predictive Modeling Lab đã ghi ngày 9/12 và yêu cầu Track 2.
+
+| Nội dung đã học | Trước | Sau khi cải thiện |
+| --- | --- | --- |
+| Overfitting (train so với test) | Chỉ có CV | `supplementary/s1`: bảng train, CV, test cho cả ba mô hình; khoảng cách train và test 0.014 (LR), 0.031 (DT), 0.044 (RF) |
+| Đọc cây quyết định (nhánh, Gini) | Cây 288 lá, không đọc được | `supplementary/s2`: cây minh hoạ depth 3 và luật dạng chữ |
+| Giả định của LR: tuyến tính theo log-odds | Chưa kiểm | `supplementary/s3`: bác bỏ tuyến tính cho lead_time; spline cải thiện CV ROC-AUC 0.832 lên 0.838 |
+| Giả định của LR: đa cộng tuyến | Chưa kiểm | VIF của mô hình statsmodels cao nhất 3.40 (Groups), đều dưới 5 |
+| So sánh mô hình trung thực | Chỉ có số điểm | `supplementary/s4`: bootstrap ghép cặp; DT hơn LR về ROC-AUC nhưng kém về PR-AUC |
+| Giả định chi phí PMS | 100 và 15, không nguồn | `supplementary/s5`: độ nhạy theo tỷ lệ 2 đến 20 |
+| Lặp lại kết quả | Grid search L1 lệch ở chữ số thứ 5 giữa hai lần chạy | `random_state` cho liblinear; notebook chạy hai lần cho kết quả giống hệt |
+
+Việc nhóm cần quyết: có dùng LR với spline cho lead_time làm mô hình chính hay chỉ báo cáo như kiểm tra bổ sung. Gợi ý cho bài viết mà không cần code: một câu trong Method nêu rằng liblinear tối thiểu hoá cùng hàm log loss mà lab giải bằng gradient descent; một sơ đồ BPMN của quy trình PMS gắn cờ booking (kiến thức Business IT của môn) do nhóm tự vẽ.

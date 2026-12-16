@@ -1,0 +1,19 @@
+Model,Value_per_catch_over_cost_per_flag,Best_threshold,Net_gain_per_1000_in_flag_cost_units,Flagged_%,Recall_%,Precision_%
+Logistic Regression,2.0,0.45,152.4,26.34,55.8,78.93
+Logistic Regression,3.0,0.34,399.4,43.84,74.97,63.7
+Logistic Regression,4.0,0.3,683.4,50.58,79.81,58.78
+Logistic Regression,6.67,0.15,1558.4,74.05,92.53,46.55
+Logistic Regression,10.0,0.1,2736.4,86.79,96.76,41.53
+Logistic Regression,20.0,0.05,6386.4,96.27,98.65,38.17
+Decision Tree,2.0,0.47,149.3,24.73,53.23,80.19
+Decision Tree,3.0,0.31,408.1,45.43,77.17,63.28
+Decision Tree,4.0,0.31,695.5,45.43,77.17,63.28
+Decision Tree,6.67,0.13,1575.2,78.52,95.0,45.07
+Decision Tree,10.0,0.07,2766.9,87.62,97.8,41.58
+Decision Tree,20.0,0.05,6433.3,92.77,98.8,39.67
+Random Forest,2.0,0.45,161.2,25.91,56.42,81.11
+Random Forest,3.0,0.31,425.8,45.63,78.94,64.44
+Random Forest,4.0,0.25,734.6,53.21,85.01,59.51
+Random Forest,6.67,0.22,1614.5,60.32,89.26,55.12
+Random Forest,10.0,0.17,2785.7,75.82,95.14,46.74
+Random Forest,20.0,0.11,6466.1,92.43,99.2,39.98

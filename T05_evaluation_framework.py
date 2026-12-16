@@ -592,7 +592,7 @@ def simulate_decision_thresholds(
 
 
 # ---------------------------------------------------------------------------
-# 6. PUBLICATION-GRADE 300-DPI VISUALIZATIONS
+# 6. 300-DPI VISUALIZATIONS
 # ---------------------------------------------------------------------------
 def plot_confusion_matrices(
     predictions_dict: Dict[str, Tuple[np.ndarray, np.ndarray]],
