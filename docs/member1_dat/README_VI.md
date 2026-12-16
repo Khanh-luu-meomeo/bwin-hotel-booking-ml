@@ -23,7 +23,7 @@ Bản này tóm tắt toàn bộ phần của Đạt để cả nhóm dùng ngay
 
 | Task | Đã xong | Còn lại |
 | --- | --- | --- |
-| T-03 | 3 câu hỏi nghiên cứu; RQ1 chỉ còn LR và RF cho đúng danh sách phương pháp của Track 2 | Châu và Khánh duyệt; quyết định có giữ XGBoost không |
+| T-03 | 3 câu hỏi nghiên cứu; RQ1 gồm LR và RF (DT là mô hình đối chiếu), đúng danh sách phương pháp của Track 2 | Châu và Khánh duyệt |
 | T-07 | Notebook chạy hết trên split của Châu; đã xuất odds ratio, y_pred, y_prob; đã khớp với T-05 | Đạt tự chạy lại trên máy và tự viết phần diễn giải |
 | T-01 (dòng 2 đến 8) | Đã điền sheet; 7 DOI đã kiểm trên Crossref | Đọc toàn văn các bài đánh dấu ABS hoặc SEC |
 | T-13 | Đã kiểm dòng 1 đến 22 trên Crossref; sửa dòng 9 và 16; dòng 17 không có DOI trên Crossref; dòng 22 không còn cần | Bỏ dòng 17 và 22: còn đúng 20 bài, 80% từ 2022; nên thêm 2 đến 3 bài dự phòng |
@@ -79,20 +79,23 @@ Table 4 (`member1_lr_results/table4_odds_ratios_with_without_deposit.csv`): mỗ
 
 Luôn viết "gắn với" (associated with), không viết "gây ra", cho odds ratio và SHAP.
 
-## 7. Việc cả nhóm cần quyết trước 20/12
+## 7. Việc cả nhóm còn phải quyết (cập nhật 16/12)
 
-1. **XGBoost nằm ngoài danh sách của Track 2** (đề ghi decision tree, random forest, logistic regression). Thay bằng decision tree, hoặc giữ làm mô hình phụ và để Châu email hỏi thầy.
-2. **deposit_type có thể ghi nhận sự kiện sau khi đặt:** 99.8% booking Non Refund ở City và 96.7% ở Resort bị ghi là hủy. Báo cáo cả kết quả không có biến này cho mọi mô hình.
-3. **Chọn ngưỡng thống nhất** cho mọi mô hình trong Table 3 (tối ưu F1 trên out-of-fold train), luôn kèm ROC-AUC và PR-AUC.
-4. **Table 3 phải có precision, recall, F1 cho cả hai lớp**; T-05 hiện chỉ báo lớp 1.
-5. **Tỷ lệ chi phí C_FP:C_FN** cho RQ3 cần cả nhóm thống nhất và giải thích.
-6. **Mô tả tracker T-06** (80/20 stratify, is_room_changed) khác với code thật (chia theo nhóm, không dùng is_room_changed). Sửa tracker cho khớp code.
-7. Ô Working title của Team 33 trên sheet lớp còn trống, hạn 23:59 ngày 13/12.
+Đã xong: thay XGBoost bằng Decision Tree; Table 3 có chỉ số cả hai lớp; ngưỡng mọi mô hình chọn trên out-of-fold train; báo cáo kết quả khi bỏ deposit_type cho cả ba mô hình; sửa tracker T-06; điền Working title.
+
+Còn mở:
+
+1. **Xác nhận track và đề tài** trước 23:59 ngày 20/12 (Châu, người liên hệ).
+2. **LR có spline cho lead_time:** CV ROC-AUC 0.832 lên 0.838 (`supplementary/s3`). Dùng làm mô hình chính hay chỉ báo cáo như kiểm tra bổ sung.
+3. **Tỷ lệ chi phí C_FP:C_FN** cho RQ3 và giả định giá trị/chi phí của mô phỏng PMS (`supplementary/s5`) cần nhóm thống nhất và giải thích.
+4. **Dòng trùng trong tập test** làm chỉ số cao hơn khoảng 0.07 ROC-AUC (`checks/`): cần một câu trong Results hoặc Discussion.
+5. **Kiểm tra theo thời gian** dùng siêu tham số và ngưỡng chọn trên dữ liệu train có cả năm 2017: ghi là hạn chế.
+6. **Châu duyệt Table 1, Table 2, Figure 1** trong `paper_exhibits/`.
 
 ## 8. Nhận xét T-05 của Khánh (chi tiết ở `REVIEW_OF_M3_T05.md`)
 
 - Chạy tốt với file của Đạt: khớp 23,785 dòng; ROC-AUC CV của LR qua T-05 là 0.8308, trùng kết quả của Đạt.
-- Cần sửa: cột Threshold ghi 0.50 khi truyền y_pred từ ngưỡng khác; thiếu chỉ số lớp 0; CV cố định ngưỡng 0.5; giả định 100 và 15 trong mô phỏng ngưỡng chưa có nguồn.
+- Đã xử lý trong T08 và T09: ngưỡng đúng, chỉ số cả hai lớp, ngưỡng chọn trên out-of-fold. Giả định 100 và 15 của mô phỏng PMS được kiểm tra độ nhạy trong `supplementary/s5`.
 - Khi gọi cho LR: dùng `t_F1_exact` trong `member1_lr_results/lr_run_info.json` (0.35757...), không gán cứng 0.358.
 
 ## 9. Trích dẫn (T-13), trạng thái 16/12
