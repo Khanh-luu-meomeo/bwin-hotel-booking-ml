@@ -1,0 +1,10 @@
+Model,Subset,n,Cancel_rate,ROC_AUC,PR_AUC,Precision_1,Recall_1,F1_1,F1_macro
+Logistic Regression,all,23785,0.3725,0.8263,0.7963,0.6563,0.7191,0.6862,0.7427
+Logistic Regression,dedup,15775,0.2951,0.7584,0.5871,0.5152,0.6488,0.5743,0.6807
+Logistic Regression,dedup_no_nonrefund,15589,0.2873,0.7494,0.5504,0.5008,0.6349,0.5599,0.6737
+Decision Tree,all,23785,0.3725,0.8307,0.7847,0.657,0.7398,0.696,0.7483
+Decision Tree,dedup,15775,0.2951,0.7638,0.5719,0.5135,0.6821,0.5859,0.6846
+Decision Tree,dedup_no_nonrefund,15589,0.2873,0.7554,0.5379,0.5004,0.6715,0.5735,0.6786
+Random Forest,all,23785,0.3725,0.8534,0.8211,0.6677,0.7573,0.7097,0.7591
+Random Forest,dedup,15775,0.2951,0.7824,0.621,0.5255,0.7029,0.6014,0.6958
+Random Forest,dedup_no_nonrefund,15589,0.2873,0.7742,0.587,0.5122,0.6912,0.5883,0.6893

@@ -1,0 +1,70 @@
+# Rà soát lần ba, 16/12/2026 (Member 1, Đạt)
+
+Phạm vi: `main` tại commit `5914501` (sau khi PR #3 và #4 được merge), sheet References_APA7 và Task Tracker. Mọi kiểm tra chạy trên một bản clone sạch từ GitHub, không dùng file trung gian của lần trước.
+
+## 1. Kiểm tra độc lập: kết quả
+
+| Kiểm tra | Kết quả |
+| --- | --- |
+| Table 3 (cả ba mô hình) tính lại từ `outputs/predictions/*.csv` bằng scikit-learn | Khớp mọi ô: TP, FP, FN, TN, precision, recall, F1 theo từng lớp, ROC-AUC, PR-AUC, Brier |
+| Thứ tự dòng và nhãn của ba file dự đoán | Khớp `y_test.csv` và `test_row_id` 0 đến 23,784 |
+| Biến cấm trong đầu vào (adr, special requests, parking, country, booking_changes, is_room_changed, reservation_status, assigned_room_type, company) | Không có |
+| Hồ sơ đầu vào xuất hiện ở cả train và test | 0 |
+| `paper_exhibits/make_exhibits.py` chạy lại | Sinh ra file giống hệt từng byte |
+| Ba notebook (LR, T08, T09) | Mọi ô đã chạy, 0 lỗi |
+| 14 hình PNG trong repo | Đều 300 DPI |
+| Đường dẫn trong README | Đều tồn tại |
+| Dấu gạch dài và từ ngữ kiểu AI trong file văn bản | Không còn, trừ một dấu gạch trích nguyên văn trong báo cáo 14/12. Đã sửa "publication-grade" trong T05 và chữ "drivers" mang nghĩa nhân quả trong T09 |
+
+## 2. Phát hiện mới: dòng trùng trong tập test làm chỉ số cao hơn thực tế
+
+Cách chia theo nhóm bảo đảm không có hồ sơ nào nằm ở cả train và test. Nhưng bên trong tập test vẫn có nhiều booking trùng hồ sơ với nhau:
+
+- 10,224 trên 23,785 dòng test (43.0%) thuộc một nhóm trùng; chỉ có 15,775 hồ sơ khác nhau. Nhóm lớn nhất có 150 dòng, và 5,170 dòng thuộc các nhóm từ 10 dòng trở lên.
+- Dòng trùng có tỷ lệ hủy 49.4%, dòng không trùng 28.1%. Trong dòng trùng, 35.9% là Groups, 26.6% là Non Refund (so với 0.4% ở dòng không trùng). 98.2% booking Non Refund trong tập test nằm trong nhóm trùng.
+- 213 trên 2,214 hồ sơ trùng có cả nhãn hủy và không hủy.
+
+Chỉ số khi mỗi hồ sơ chỉ tính một lần (`checks/test_duplicate_sensitivity.csv`):
+
+| Mô hình | ROC-AUC, mọi dòng | ROC-AUC, mỗi hồ sơ một dòng | Như trên, bỏ Non Refund | F1 lớp hủy, mọi dòng | F1 lớp hủy, mỗi hồ sơ một dòng |
+| --- | --- | --- | --- | --- | --- |
+| LR | 0.826 | 0.758 | 0.749 | 0.686 | 0.574 |
+| DT | 0.831 | 0.764 | 0.755 | 0.696 | 0.586 |
+| RF | 0.853 | 0.782 | 0.774 | 0.710 | 0.601 |
+
+Đọc bảng này:
+
+- Thứ tự LR < DT < RF không đổi, và RF vẫn hơn LR khoảng 0.024.
+- Mức tuyệt đối giảm khoảng 0.07 ROC-AUC. Kết quả trên mọi dòng phần lớn đến từ các booking đoàn lặp lại và nhóm Non Refund, là những trường hợp dễ đoán.
+- Tỷ lệ hủy trên tập rút gọn là 29.5%, nên PR-AUC cần so với mốc 0.295 chứ không phải 0.373.
+- Ngưỡng đang dùng được chọn trên dữ liệu có dòng trùng, nên F1 ở bảng trên chưa phải mức tốt nhất cho tập rút gọn.
+
+Đề nghị cho bài viết: báo cáo Table 3 như hiện tại, kèm một dòng hoặc một câu về kết quả khi mỗi hồ sơ chỉ tính một lần. Section 3 đã giải thích vì sao giữ dòng trùng; phần Results và Discussion cần nói rằng giữ dòng trùng làm chỉ số trên tập test cao hơn. Đây là quyết định của nhóm, chưa có trong paper.
+
+## 3. Đối chiếu lại với đề (trạng thái 16/12)
+
+| Hạng mục | Trạng thái |
+| --- | --- |
+| Phân tích: mô hình, baseline, chỉ số theo lớp, seed, chống rò rỉ, Table 1 đến 4, Figure 1 và 2 | Đủ trên repo. Table 1, Table 2, Figure 1 đang chờ Châu duyệt |
+| Kiểm tra độ vững: theo thời gian, bỏ deposit_type, theo khách sạn, theo dòng trùng | Đủ |
+| Tài liệu tham khảo | Sheet chưa đổi từ 14/12: dòng 17 (không có trên Crossref) và 22 (XGBoost) vẫn còn. Bỏ hai dòng này còn đúng 20 bài, 80% từ 2022; chưa có bài dự phòng |
+| Bài viết: Abstract, Introduction, Related work, Results, Discussion, Conclusion | Chưa có trên repo |
+| Ethical statement | Có bản nháp trong Section 3 |
+| AI disclosure, contribution statement | Chưa có |
+| Video 13 đến 16 phút | Chưa bắt đầu |
+| Xác nhận track và đề tài (hạn 20/12/2026, 23:59) | Không có dấu vết trên repo hay tracker. Châu (người liên hệ) cần xác nhận |
+
+## 4. Task Tracker chưa khớp với repo
+
+- T-09 (SHAP) và T-10 (hình EDA) đã có kết quả trên repo nhưng vẫn ghi "Not Started".
+- T-11 đã có bản nháp Section 3, Table 1, Table 2, Figure 1 nhưng vẫn ghi "Not Started".
+- T-06 vẫn mô tả "80/20 stratify" và "is_room_changed", khác với code.
+
+Đây là ô của Châu và Khánh nên Đạt không tự sửa.
+
+## 5. Còn lại từ lần trước, chưa ai quyết
+
+- Bỏ dòng 17 và 22 trong References, thêm 2 đến 3 bài dự phòng.
+- Thay giả định doanh thu 100 và chi phí 15 trong `simulate_decision_thresholds`, hoặc ghi rõ là giả định.
+- `member2_eda_results/EDA_REPORT.txt` mục [7] còn ghi "80/20 stratify"; `PREPROCESSING_REPORT.txt` còn ghi "PROVISIONAL". Hai file này do script của Châu sinh ra, nên cần sửa trong script rồi chạy lại.
+- AI disclosure phải ghi đúng phần việc AI đã làm: code của notebook LR, các bản sửa T08 và T09, Table 1, Table 2, Figure 1, phần sửa Section 3 và các báo cáo rà soát.

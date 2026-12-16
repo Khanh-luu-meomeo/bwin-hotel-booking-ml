@@ -22,6 +22,7 @@ Each step reads only files committed by the step before it. Seed 42 everywhere.
 | 5. Decision Tree and Random Forest, Table 3 | `notebooks/T08_(KHANH)_dt_rf_modeling.ipynb` | `member3_rf_dt_results/`, `outputs/predictions/dt_predictions.csv`, `outputs/predictions/rf_predictions.csv` |
 | 6. SHAP and PMS threshold simulation | `notebooks/T09_(KHANH)_shap_pms_analysis.ipynb` | `member3_t09_shap_pms_results/` |
 | 7. Paper Tables 1 and 2, Figure 1 | `paper_exhibits/make_exhibits.py` | `paper_exhibits/` |
+| 8. Check: metrics without repeated test profiles | `checks/test_duplicate_sensitivity.py` | `checks/test_duplicate_sensitivity.csv` |
 
 Library versions used for the committed results: scikit-learn 1.9.1 and statsmodels 0.15.0 (step 4); scikit-learn 1.6.1 and shap 0.54.1 (steps 5 and 6).
 
