@@ -1,5 +1,5 @@
 {
-  "prediction_timing": "AT_BOOKING_CREATION",
+  "prediction_timing": "PMS_RECORD_EXCLUDING_POST_BOOKING_FIELDS",
   "source_csv": "/Users/vuonghongchau/Downloads/BWIN PROJECT/hotel_bookings.csv",
   "rows_original": 119390,
   "rows_after_optional_exclusion": 119390,
