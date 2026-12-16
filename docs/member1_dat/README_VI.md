@@ -15,6 +15,7 @@ Bản này tóm tắt toàn bộ phần của Đạt để cả nhóm dùng ngay
 | Dàn ý Introduction, Related work, Abstract (T-12) | `T12_WRITING_OUTLINE.md` |
 | Các vấn đề phương pháp cả nhóm cần quyết | `METHOD_NOTES_FOR_TEAM.md` |
 | Nhận xét về khung đánh giá T-05 của Khánh | `REVIEW_OF_M3_T05.md` |
+| Rà soát toàn bộ repo của cả nhóm, đối chiếu đề (14/12) | `TEAM_AUDIT_2026-12-14.md` |
 
 ## 2. Trạng thái công việc
 
@@ -23,7 +24,7 @@ Bản này tóm tắt toàn bộ phần của Đạt để cả nhóm dùng ngay
 | T-03 | 3 câu hỏi nghiên cứu; RQ1 chỉ còn LR và RF cho đúng danh sách phương pháp của Track 2 | Châu và Khánh duyệt; quyết định có giữ XGBoost không |
 | T-07 | Notebook chạy hết trên split của Châu; đã xuất odds ratio, y_pred, y_prob; đã khớp với T-05 | Đạt tự chạy lại trên máy và tự viết phần diễn giải |
 | T-01 (dòng 2 đến 8) | Đã điền sheet; 7 DOI đã kiểm trên Crossref | Đọc toàn văn các bài đánh dấu ABS hoặc SEC |
-| T-13 | Đã kiểm dòng 1 đến 17 trên Crossref; sửa dòng 9 và 16; dòng 17 không có DOI trên Crossref | Cần thêm ít nhất 4 bài để đủ 20 |
+| T-13 | Đã kiểm dòng 1 đến 22 trên Crossref; sửa dòng 9 và 16; dòng 17 không có DOI trên Crossref; dòng 22 không còn cần | Bỏ dòng 17 và 22: còn đúng 20 bài, 80% từ 2022; nên thêm 2 đến 3 bài dự phòng |
 | T-12 | Dàn ý có nguồn cho từng đoạn | Đạt tự viết; Abstract chờ bảng so sánh của Khánh |
 
 ## 3. Chạy notebook
@@ -90,7 +91,7 @@ Luôn viết "gắn với" (associated with), không viết "gây ra", cho odds 
 
 - Chạy tốt với file của Đạt: khớp 23,785 dòng; ROC-AUC CV của LR qua T-05 là 0.8308, trùng kết quả của Đạt.
 - Cần sửa: cột Threshold ghi 0.50 khi truyền y_pred từ ngưỡng khác; thiếu chỉ số lớp 0; CV cố định ngưỡng 0.5; giả định 100 và 15 trong mô phỏng ngưỡng chưa có nguồn.
-- Khi gọi cho LR: `evaluate_test_predictions(..., threshold=0.358)`.
+- Khi gọi cho LR: dùng `t_F1_exact` trong `member1_lr_results/lr_run_info.json` (0.35757...), không gán cứng 0.358.
 
 ## 9. Trích dẫn (T-13)
 
