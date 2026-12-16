@@ -9,6 +9,10 @@ Working title: *Predicting Hotel Booking Cancellations Using Machine Learning*.
 | Nguyễn Đặng Quốc Đạt | 106240045 | Research questions, literature, Logistic Regression, references |
 | Lưu Ngọc Phương Khánh | 106240260 | Evaluation framework, Decision Tree, Random Forest, SHAP, PMS simulation |
 
+## Paper template
+
+`paper/BWIN_Team33_Paper_TEMPLATE.docx` follows the brief's format and already holds Tables 1–4, Figures 1–2, the APA 7 reference list and the contribution table. Yellow boxes are notes to delete; red text marks the sections the team writes. Rebuild with `node paper/build.js` (needs the `docx` npm package).
+
 ## Run order
 
 Each step reads only files committed by the step before it. Seed 42 everywhere.
