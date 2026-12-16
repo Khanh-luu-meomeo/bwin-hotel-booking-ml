@@ -1,0 +1,25 @@
+Subset,Metric,Comparison,Difference,CI_2.5%,CI_97.5%,Share_of_resamples_above_0
+all test rows,ROC_AUC,RF - LR,0.0271,0.024,0.0299,1.0
+all test rows,ROC_AUC,DT - LR,0.0043,0.0008,0.0078,0.9915
+all test rows,ROC_AUC,RF - DT,0.0227,0.0197,0.0257,1.0
+all test rows,PR_AUC,RF - LR,0.0249,0.0216,0.028,1.0
+all test rows,PR_AUC,DT - LR,-0.0115,-0.0153,-0.0078,0.0
+all test rows,PR_AUC,RF - DT,0.0364,0.0333,0.0396,1.0
+all test rows,F1_cancel,RF - LR,0.0235,0.0189,0.0281,1.0
+all test rows,F1_cancel,DT - LR,0.0097,0.0048,0.0144,1.0
+all test rows,F1_cancel,RF - DT,0.0137,0.0101,0.0174,1.0
+all test rows,F1_macro,RF - LR,0.0164,0.0127,0.0202,1.0
+all test rows,F1_macro,DT - LR,0.0057,0.0015,0.0096,0.996
+all test rows,F1_macro,RF - DT,0.0108,0.0077,0.0138,1.0
+one row per profile,ROC_AUC,RF - LR,0.024,0.0201,0.028,1.0
+one row per profile,ROC_AUC,DT - LR,0.0053,-0.0001,0.0106,0.9715
+one row per profile,ROC_AUC,RF - DT,0.0187,0.0142,0.0231,1.0
+one row per profile,PR_AUC,RF - LR,0.0339,0.0264,0.0411,1.0
+one row per profile,PR_AUC,DT - LR,-0.0152,-0.0241,-0.0065,0.0005
+one row per profile,PR_AUC,RF - DT,0.0491,0.0412,0.0568,1.0
+one row per profile,F1_cancel,RF - LR,0.0271,0.0204,0.0338,1.0
+one row per profile,F1_cancel,DT - LR,0.0116,0.0041,0.0191,0.9995
+one row per profile,F1_cancel,RF - DT,0.0155,0.01,0.0209,1.0
+one row per profile,F1_macro,RF - LR,0.0151,0.01,0.0202,1.0
+one row per profile,F1_macro,DT - LR,0.0039,-0.0019,0.0097,0.912
+one row per profile,F1_macro,RF - DT,0.0112,0.0071,0.0153,1.0

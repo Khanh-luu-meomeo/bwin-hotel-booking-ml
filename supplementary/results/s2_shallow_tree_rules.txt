@@ -1,0 +1,22 @@
+Depth-3 illustrative tree (training data only). weights = [not cancelled, cancelled] training rows.
+Test ROC-AUC 0.7384; test F1 (cancel, threshold 0.5) 0.5235
+
+|--- deposit_type_Non Refund <= 0.5
+|   |--- lead_time <= 11.5
+|   |   |--- lead_time <= 7.5
+|   |   |   |--- weights: [14249.0, 1438.0] class: 0
+|   |   |--- lead_time >  7.5
+|   |   |   |--- weights: [2650.0, 641.0] class: 0
+|   |--- lead_time >  11.5
+|   |   |--- previous_cancellations <= 0.5
+|   |   |   |--- weights: [43170.0, 19840.0] class: 0
+|   |   |--- previous_cancellations >  0.5
+|   |   |   |--- weights: [103.0, 1699.0] class: 1
+|--- deposit_type_Non Refund >  0.5
+|   |--- customer_type_Transient-Party <= 0.5
+|   |   |--- weights: [0.0, 10959.0] class: 1
+|   |--- customer_type_Transient-Party >  0.5
+|   |   |--- previous_cancellations <= 0.5
+|   |   |   |--- weights: [69.0, 137.0] class: 1
+|   |   |--- previous_cancellations >  0.5
+|   |   |   |--- weights: [0.0, 650.0] class: 1

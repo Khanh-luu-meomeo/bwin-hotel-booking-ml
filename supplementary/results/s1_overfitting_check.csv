@@ -1,0 +1,4 @@
+Model,Train_ROC_AUC,CV_ROC_AUC,Test_ROC_AUC,Train_F1_cancel,Test_F1_cancel,Refit_matches_test_file,Train_minus_Test_AUC,sklearn_version
+Logistic Regression,0.8398,0.8308,0.8263,0.6996,0.6862,True,0.0135,1.6.1
+Decision Tree,0.8615,0.8378,0.8307,0.7198,0.696,True,0.0309,1.6.1
+Random Forest,0.8974,0.8534,0.8534,0.7444,0.7097,True,0.044,1.6.1

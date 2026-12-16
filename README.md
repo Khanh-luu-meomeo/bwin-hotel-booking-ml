@@ -23,6 +23,7 @@ Each step reads only files committed by the step before it. Seed 42 everywhere.
 | 6. SHAP and PMS threshold simulation | `notebooks/T09_(KHANH)_shap_pms_analysis.ipynb` | `member3_t09_shap_pms_results/` |
 | 7. Paper Tables 1 and 2, Figure 1 | `paper_exhibits/make_exhibits.py` | `paper_exhibits/` |
 | 8. Check: metrics without repeated test profiles | `checks/test_duplicate_sensitivity.py` | `checks/test_duplicate_sensitivity.csv` |
+| 9. Supplementary: overfitting, illustrative tree, lead_time linearity, model-difference bootstrap, PMS cost sensitivity | `supplementary/s1_...py` to `s5_...py` (see `supplementary/README.md`) | `supplementary/results/` |
 
 Library versions used for the committed results: scikit-learn 1.9.1 and statsmodels 0.15.0 (step 4); scikit-learn 1.6.1 and shap 0.54.1 (steps 5 and 6). `member2_preprocessing_results/preprocessor.joblib` loads only in the scikit-learn version that saved it, so steps 4 to 6 rebuild the same preprocessor in code and refit it on the training data.
 
@@ -38,6 +39,10 @@ Library versions used for the committed results: scikit-learn 1.9.1 and statsmod
 | Table 4 LR odds ratios | `member1_lr_results/table4_odds_ratios_with_without_deposit.csv` |
 | SHAP and PMS figures | `member3_t09_shap_pms_results/figures/` |
 | EDA figures | `member2_eda_results/*_300dpi.png` |
+| Overfitting table (train, CV, test) | `supplementary/results/s1_overfitting_check.csv` |
+| Illustrative depth-3 tree | `supplementary/results/fig_s2_shallow_tree_300dpi.png` |
+| lead_time linearity check | `supplementary/results/fig_s3_lead_time_linearity_300dpi.png` |
+| Model differences with confidence intervals | `supplementary/results/s4_model_comparison_bootstrap.csv` |
 
 ## Working documents
 
