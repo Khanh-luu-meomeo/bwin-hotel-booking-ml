@@ -62,7 +62,7 @@ Trọng số chấm bài viết Track 2: Problem and dataset 15%; Literature 10%
 | Định dạng | A4, lề 2.5 cm, một cột, 11 pt, giãn dòng 1.15, heading đánh số tối đa 3 cấp | Chưa làm |
 | Front matter | Tiêu đề, tên và mã số sinh viên, số nhóm 33, abstract 150–200 từ nêu kết quả có số, 4–6 keywords | Chưa làm |
 | Hình | ≥ 300 DPI; chú thích hình ở dưới, bảng ở trên; mỗi hình và bảng được nhắc trong bài | Mọi PNG trên repo đều 300 DPI |
-| Tài liệu tham khảo | ≥ 20; ≥ 60% từ 2022; APA 7; DOI dạng https://doi.org/...; kiểm Crossref; trích dẫn nào cũng có trong danh sách và ngược lại | Sheet References_APA7: 22 mục còn giữ, 18 từ 2022 (81.8%). Đạt yêu cầu, nhưng Rahmawati & Nurohim (2025) và Baroah & Hakim (2024) chưa xác nhận Scopus/WoS; nếu bỏ hai mục này thì còn đúng 20, nên đọc thêm 2–3 bài trong danh sách gợi ý của giảng viên. Nếu bài trích Random Forest thì thêm Breiman (2001), DOI 10.1023/A:1010933404324 (tài liệu nền tảng, đã kiểm Crossref) |
+| Tài liệu tham khảo | ≥ 20; ≥ 60% từ 2022; APA 7; DOI dạng https://doi.org/...; kiểm Crossref; trích dẫn nào cũng có trong danh sách và ngược lại | Sheet References_APA7: 22 mục còn giữ, 18 từ 2022 (81.8%). Đạt yêu cầu. Đã kiểm 16/12: Rahmawati & Nurohim (2025) và Baroah & Hakim (2024) đăng ở tạp chí quốc gia Indonesia (SINTA), không thuộc Scopus/WoS; đã ghi cảnh báo trong sheet. Bỏ hai bài thì còn 20 mục, 16 từ 2022 (80%). Ba bài thay thế đã kiểm chỉ mục nằm ở mục E của `REFERENCES_APA7_MEMBER1.md`. Nếu bài trích Random Forest thì thêm Breiman (2001), DOI 10.1023/A:1010933404324 (tài liệu nền tảng, đã kiểm Crossref) |
 | Sau phần chính | Acknowledgements → Ethical Statement → AI disclosure → References; contribution statement là bảng ở cuối | Chưa làm |
 | File | `BWIN_Team33_Paper.docx` và `.pdf` | Chưa làm |
 | Similarity | Dưới 20% (không tính tham khảo và trích dẫn) | Kiểm trước khi nộp |
@@ -74,7 +74,7 @@ Trọng số chấm bài viết Track 2: Problem and dataset 15%; Literature 10%
 1. Châu xác nhận track và đề tài trước 20/12/2026 23:59.
 2. Cả nhóm chốt: dùng spline cho lead_time trong LR hay không (s3); tỉ lệ chi phí C_FP:C_FN cho RQ3. Nếu dùng spline, chạy lại notebook LR, T08 và T09 trước khi viết Results.
 3. Châu duyệt Table 1, Table 2, Figure 1; hoàn thiện Section 3 với các câu bắt buộc ở mục 1 và 2.2.
-4. Đạt xác nhận chỉ mục Scopus/WoS của hai bài Rahmawati và Baroah, đọc thêm 2–3 bài trong danh sách gợi ý của giảng viên để có dư, và thống nhất cách viết tên tác giả C-Sánchez.
+4. Nhóm quyết định giữ hay thay hai bài Rahmawati và Baroah (không thuộc Scopus/WoS); nếu thay, đọc các bài ở mục E của `REFERENCES_APA7_MEMBER1.md` trước khi trích. Thống nhất cách viết tên tác giả C-Sánchez.
 5. Mỗi người tự viết phần của mình: Đạt (Introduction, Related work, Abstract), Châu (Data and method), Khánh và Đạt (Results and discussion, Table 4 và lời đọc), cả nhóm (Conclusion and limitations).
 6. Ethical statement, AI disclosure, contribution statement, định dạng, đặt tên file.
 7. Video 15 phút theo khung của đề: 0–2 vấn đề; 2–4 nghiên cứu trước và khoảng trống; 4–8 phương pháp; 8–13 kết quả; 13–15 ý nghĩa, hạn chế, hướng tiếp.
