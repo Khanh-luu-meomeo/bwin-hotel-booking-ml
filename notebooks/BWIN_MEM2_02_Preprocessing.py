@@ -271,34 +271,36 @@ def main():
         "split": ["train"] * len(train_idx) + ["test"] * len(test_idx),
     })
     split_ids.to_csv(out_dir / "split_row_ids.csv", index=False)
-
-    
-feature_policy = [
-    {
-        "source_feature": c,
-        "decision": "INCLUDE",
-        "reason": (
-            "Retained in baseline; booking-time availability uncertain; sensitivity tested"
-            if c == "deposit_type"
-            else "Retained PMS attribute; booking-time availability not fully verified"
-        ),
-    }
-    for c in NUMERIC_FEATURES + CATEGORICAL_FEATURES
-] + [
+  
+    feature_policy = [
+        {
+            "source_feature": c,
+            "decision": "INCLUDE",
+            "reason": (
+                "Retained in baseline; booking-time availability uncertain; sensitivity tested"
+                if c == "deposit_type"
+                else "Retained PMS attribute; booking-time availability not fully verified"
+            ),
+        }
+        for c in NUMERIC_FEATURES + CATEGORICAL_FEATURES
+    ] + [
         {"source_feature": c, "decision": "EXCLUDE", "reason": reason}
         for c, reason in EXCLUDED_REASONS.items() if c in raw.columns
     ]
+
     pd.DataFrame(feature_policy).to_csv(out_dir / "feature_policy.csv", index=False)
 
-summary = {    
-"prediction_timing": "AT_BOOKING_CREATION",
-"prediction_timing_note": (
-    "The intended prediction point is booking creation. "
-    "The dataset contains retrospective PMS records, so "
-    "booking-time availability cannot be verified for every feature. "
-    "deposit_type is retained in the baseline, with a separate "
-    "no-deposit_type sensitivity analysis."
-),
+
+    summary = {
+        "prediction_timing": "AT_BOOKING_CREATION",
+        "prediction_timing_note": (
+            "The intended prediction point is booking creation. "
+            "The dataset contains retrospective PMS records, so "
+            "booking-time availability cannot be verified for every feature. "
+            "deposit_type is retained in the baseline, with a separate "
+            "no-deposit_type sensitivity analysis."
+        ),
+
         "source_csv": str(source),
         "rows_original": len(raw),
         "rows_after_optional_exclusion": len(df),
