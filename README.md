@@ -23,7 +23,7 @@ Each step reads only files committed by the step before it. Seed 42 everywhere.
 | 6. SHAP and PMS threshold simulation | `notebooks/T09_(KHANH)_shap_pms_analysis.ipynb` | `member3_t09_shap_pms_results/` |
 | 7. Paper Tables 1 and 2, Figure 1 | `paper_exhibits/make_exhibits.py` | `paper_exhibits/` |
 | 8. Check: metrics without repeated test profiles | `checks/test_duplicate_sensitivity.py` | `checks/test_duplicate_sensitivity.csv` |
-| 9. Supplementary: overfitting, illustrative tree, lead_time linearity, model-difference bootstrap, PMS cost sensitivity | `supplementary/s1_...py` to `s5_...py` (see `supplementary/README.md`) | `supplementary/results/` |
+| 9. Supplementary: overfitting, illustrative tree, lead_time linearity, model-difference bootstrap, PMS cost sensitivity, complexity curves, gradient-descent LR | `supplementary/s1_...py` to `s7_...py` (see `supplementary/README.md`) | `supplementary/results/` |
 
 Library versions used for the committed results: scikit-learn 1.9.1 and statsmodels 0.15.0 (step 4); scikit-learn 1.6.1 and shap 0.54.1 (steps 5 and 6). `member2_preprocessing_results/preprocessor.joblib` loads only in the scikit-learn version that saved it, so steps 4 to 6 rebuild the same preprocessor in code and refit it on the training data.
 
