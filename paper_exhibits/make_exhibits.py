@@ -59,12 +59,12 @@ t2 = [
     ("2", "Flag anomalies (not removed)", f"Count zero-guest rows, negative ADR and exact duplicates", f"{summary['zero_guest_before_cleaning']} zero-guest, {summary['negative_adr_before_cleaning']} negative ADR, {summary['exact_duplicate_extra_in_original_csv']:,} exact duplicates; all retained"),
     ("3", "Engineer features", "total_nights = weekend + week nights; total_guests = adults + children + babies (missing if any count is missing)", "2 new variables; components kept"),
     ("4", "Recode agent", "Agent ID as a category; missing ID as its own category", "No agent ID is imputed"),
-    ("5", "Select inputs", "Keep a booking-time allowlist; drop outcome fields and fields that may be updated after booking", f"{X.shape[1]} inputs kept, {len(excluded)} excluded"),
+    ("5", "Select inputs", "Select PMS inputs for intended booking-time prediction; drop outcome fields and fields that may be updated after booking", f"{X.shape[1]} inputs kept, {len(excluded)} excluded"),
     ("6", "Group-aware split", "Rows with identical input profiles stay in one partition; GroupShuffleSplit, 20% test, best of 15 candidate splits by size and class rate; seed 42", f"{len(ytr):,} train / {len(yte):,} test; {summary['overlapping_feature_groups_train_test']} shared profiles"),
     ("7", "Numeric preprocessing (train only)", "Median imputation, then standardisation", f"{len(num_cols)} numeric inputs"),
     ("8", "Categorical preprocessing (train only)", "Constant '__MISSING__' imputation, then one-hot encoding; unseen test categories ignored", f"{len(CAT)} categorical inputs; {summary['encoded_features']} columns in total"),
     ("9", "Transform test set", "Apply the training-fitted preprocessor to the test set", "No test information used in fitting"),
-    ("10", "Cross-validation", "Steps 7 and 8 refit inside each training fold of 5-fold StratifiedGroupKFold (groups = identical input profiles)", "Used for tuning and threshold choice"),
+    ("10", "Model tuning (cross-validation)", "Steps 7 and 8 refit inside each training fold of 5-fold StratifiedGroupKFold (groups = identical input profiles)", "Used for tuning and threshold choice"),
 ]
 table2 = pd.DataFrame(t2, columns=["Step", "Operation", "Detail", "Result"])
 table2.to_csv(OUT / "table2_preprocessing_steps.csv", index=False)
@@ -76,7 +76,7 @@ with open(OUT / "tables_1_2.md", "w", encoding="utf-8") as f:
 # Figure 1: pipeline
 steps = [
     ("Raw data", f"Hotel Booking Demand\n{n:,} bookings, 32 variables"),
-    ("Input selection", f"{X.shape[1]} booking-time inputs\n{len(excluded)} variables excluded"),
+    ("Input selection", f"{X.shape[1]} selected PMS inputs\n{len(excluded)} variables excluded"),
     ("Group-aware split", f"Train {len(ytr):,} / Test {len(yte):,}\nidentical profiles kept together"),
     ("Train-only preprocessing", f"median + scaling; missing category\n+ one-hot ({summary['encoded_features']} columns)"),
     ("Model fitting", "Dummy, Logistic Regression,\nDecision Tree, Random Forest\n5-fold grouped CV, refit in fold"),
