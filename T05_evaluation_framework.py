@@ -578,7 +578,7 @@ def simulate_decision_thresholds(
         sim_rows.append(
             {
                 "Model": model_name,
-                "Threshold": round(float(th), 2),
+                "Threshold": float(th),  # preserve precision for downstream cost/share calculations
                 "Flagged_Bookings_%": round(flagged_pct, 2),
                 "Cancellations_Caught_Recall_%": round(recall_pct, 2),
                 "False_Alarms_FPR_%": round(fpr_pct, 2),
